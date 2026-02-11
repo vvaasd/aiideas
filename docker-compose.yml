@@ -1,0 +1,12 @@
+services:
+  aiideas_frontend:
+    build: .
+    container_name: aiideas_frontend
+    ports:
+      - '8005:8005'
+    networks:
+      - aiideas-net
+
+networks:
+  aiideas-net:
+    external: false

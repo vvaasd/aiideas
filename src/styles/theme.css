@@ -1,0 +1,10 @@
+@theme {
+  --desktop: 1440px;
+
+  --font-family: 'Gilroy', sans-serif;
+  --breakpoint-desktop: var(--desktop);
+  --spacing-desktop: var(--desktop);
+
+  --color-grey: #dadada;
+
+}

@@ -1,0 +1,67 @@
+---
+import { Header } from '@/components';
+import '../styles/index.css';
+
+type MetaKey =
+  | 'title'
+  | 'description'
+  | 'ogTitle'
+  | 'ogDescription'
+  | 'ogImage';
+
+type Props = Partial<Record<MetaKey, string>> & { headerNavOnly?: boolean };
+
+const {
+  title = '',
+  description = '',
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = 'https://aiideas.ru/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="ЮБИО" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+  </head>
+  <body>
+    <main>
+      <Header />
+      <slot />
+    </main>
+    <script is:inline>
+      // (() => {
+      //   const entries = performance.getEntriesByType('navigation');
+      //   const navType = entries.length > 0 ? entries[0].type : null;
+      //   const isReloaded = navType === 'reload';
+
+      //   if (isReloaded && typeof window !== 'undefined') {
+      //     history.replaceState(null, '', window.location.pathname);
+      //   }
+      // })();
+    </script>
+  </body>
+</html>
