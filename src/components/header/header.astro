@@ -7,6 +7,4 @@ type Props = HTMLAttributes<'div'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn(className, '')} {...props}>
-
-</div>
+<div class={cn(className, '')} {...props}></div>
