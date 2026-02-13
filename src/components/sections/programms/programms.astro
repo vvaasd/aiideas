@@ -1,0 +1,44 @@
+---
+// import styles from './programms.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { ANCHOR_IDS } from '@/const';
+import { PROGRAMMS } from './programms.const';
+import { AnchorButton } from '@/components/ui';
+import { Icon } from '@/components';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+  id={ANCHOR_IDS.programms}
+  class={cn('px-30 mt-16', className)}
+  {...props}>
+  <div class="flex items-end justify-between gap-2">
+    <h2 class="title">Программы обучения</h2>
+    <span class="text-secondary leading-sm mb-2">Обучение длится</span>
+  </div>
+  <ul class="mt-16 flex flex-col gap-16">
+    {
+      PROGRAMMS.map(({ href, tag, title }) => (
+        <li class="border-muted flex items-center justify-between border-b">
+          <h3 class="leading-sm text-[64px] tracking-tight">{title}</h3>
+          <div class="flex gap-50">
+            <div class="bg-primary text-secondary-constant h-fit rounded-full px-15 py-4 text-4xl">
+              {tag}
+            </div>
+            <AnchorButton
+              href={href}
+              variant={'icon'}
+              size={'icon-lg'}
+              className="active:[&>svg]:scale-[0.9] [&>svg]:transition-transform">
+              <Icon name="arrow-left" className="rotate-180 size-21" />
+            </AnchorButton>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

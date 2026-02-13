@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { AnchorButton } from '@/components/ui';
+import { Icon, IconSpace, Marquee } from '@/components';
+import { ANCHOR_IDS, NEURONS } from '@/const';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div class={cn('px-30', className)} {...props}>
+  <div class="text-center">
+    <div class="mt-32 flex justify-center">
+      <div
+        class="text-accent leading-sm shadow-tag w-fit rounded-full px-5 py-[10px] text-sm">
+        изучение нейросетей
+      </div>
+    </div>
+    <h1 class="title mt-4 text-center">
+      &nbsp;&nbsp;Прокачай<IconSpace icon={1} />промптинг<br /><IconSpace
+        icon={2}
+        class="w-23"
+      />с&nbsp;фокусом на&nbsp;ИИ<IconSpace icon={3} class="w-16" />
+    </h1>
+    <p class="leading-sm mt-9 text-center text-2xl">
+      Разберёшься, как использовать ИИ<br />
+      Попадёшь в сообщество умных и заряженных
+    </p>
+    <AnchorButton className="group mt-12 px-5" href={'#' + ANCHOR_IDS.register}>
+      <Icon
+        name="star"
+        className="text-primary dark:text-background group-hover:text-foreground dark:group-hover:text-background transition-colors"
+      />Начать обучение
+    </AnchorButton>
+  </div>
+  <div class="shadow-panel bg-background mt-24 rounded-full py-4">
+    <Marquee client:load>
+      <ul>
+        {
+          NEURONS.map((neuron) => (
+            <li class="mr-16 inline text-sm tracking-tight">{neuron}</li>
+          ))
+        }
+      </ul>
+    </Marquee>
+  </div>
+</div>

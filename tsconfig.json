@@ -6,6 +6,7 @@
   "jsxImportSource": "react",
   "compilerOptions": {
     "baseUrl": ".",
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"],
       "@/components/*": ["./src/components/*"],

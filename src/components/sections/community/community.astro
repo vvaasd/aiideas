@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { CommunitySlider } from './communitySlider';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section class={cn('mt-32', className)} {...props}>
+  <div class="flex items-end gap-2 px-30">
+    <h2 class="title text-[94px]">Сообщество, смотрящее в&nbsp;будущее</h2>
+    <p class="leading-sm text-secondary mb-2 max-w-[185px] tracking-tight">
+      Нейросети не&nbsp;волшебство, а&nbsp;часть жизни
+    </p>
+  </div>
+  <CommunitySlider client:load />
+</section>

@@ -1,5 +1,5 @@
 ---
-import { Button } from '../components/ui/button';
+import { AnchorButton } from '@/components/ui';
 import Layout from '@/layouts/layout.astro';
 ---
 
@@ -7,8 +7,7 @@ import Layout from '@/layouts/layout.astro';
   title="Страница не найдена — "
   description="Такой страницы не существует (404)"
   ogTitle="Страница не найдена"
-  ogDescription="Такой страницы не существует (404)"
-  headerNavOnly>
+  ogDescription="Такой страницы не существует (404)">
   <section class="my-32 flex flex-col gap-4 text-center">
     <h1 class="text-[64px]">Ошибка 404</h1>
     <div class="flex flex-col gap-8">
@@ -17,9 +16,7 @@ import Layout from '@/layouts/layout.astro';
         <span>Такой страницы не существует</span>
       </div>
       <div>
-        <Button asChild variant="secondary">
-          <a href="/" type="outlined"> На главную </a>
-        </Button>
+        <AnchorButton href="/"> На главную </AnchorButton>
       </div>
     </div>
   </section>

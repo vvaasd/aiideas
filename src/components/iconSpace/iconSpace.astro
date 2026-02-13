@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import type { Range } from '@/types';
+import { cn } from '@/lib';
+import { Image } from 'astro:assets';
+import { IMAGES } from '@/const';
+
+type Props = HTMLAttributes<'span'> & {
+  icon: Range<1, 10>;
+  insteadSpace?: string;
+  iconClassName?: string;
+};
+
+const {
+  icon,
+  iconClassName,
+  insteadSpace,
+  class: className,
+  ...props
+} = Astro.props;
+---
+
+<span class={cn('relative inline-block w-16', className)} {...props}>
+  {insteadSpace || <>&nbsp;</>}
+  <Image
+    src={IMAGES[`stickersSticker-${icon}`]}
+    class={cn(
+      'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none',
+      iconClassName
+    )}
+    alt=""
+  />
+</span>

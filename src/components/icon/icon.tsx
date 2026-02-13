@@ -32,5 +32,5 @@ export const Icon = ({ name, className, ...props }: IconProps) => {
     return null;
   }
 
-  return <SvgComponent className={cn('h-auto w-auto', className)} {...props} />;
+  return <SvgComponent className={cn('size-auto', className)} {...props} />;
 };

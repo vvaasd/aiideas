@@ -1,0 +1,12 @@
+---
+// import styles from './team.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { ANCHOR_IDS } from '@/const';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div id={ANCHOR_IDS.team} class={cn('mt-16', className)} {...props}></div>

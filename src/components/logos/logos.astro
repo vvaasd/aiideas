@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { Icon } from '@/components';
+import { AnchorButton } from '@/components/ui';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div class={cn('flex gap-4 items-center h-6', className)} {...props}>
+  <a href="/" aria-label="ИИ-идеи будущего"> </a>
+  <AnchorButton
+    aria-label="росмолодежь"
+    href="/"
+    variant={'icon'}
+    size={'icon-unset'}
+    className="active:text-[#bf0]">
+    <Icon name="logo" />
+  </AnchorButton>
+  <div class="bg-foreground h-full w-px"></div>
+  <AnchorButton
+    aria-label="росмолодежь"
+    href="https://fadm.gov.ru/"
+    target="_blank"
+    rel="noopener noreferrer"
+    variant={'icon'}
+    size={'icon-unset'}>
+    <Icon name="rosmolodej" className="h-6 active:text-[#bf0]" />
+  </AnchorButton>
+</div>

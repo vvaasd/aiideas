@@ -1,0 +1,57 @@
+---
+// import styles from './result.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { ANCHOR_IDS, IMAGES } from '@/const';
+import { HoverableThesis, Icon, IconSpace } from '@/components';
+import { AnchorButton } from '@/components/ui';
+import { THESES } from './result.const';
+import { Image } from 'astro:assets';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+  id={ANCHOR_IDS.result}
+  class={cn('px-30 flex flex-col gap-16 mt-32', className)}
+  {...props}>
+  <h2 class="title">
+    Вы научитесь граммотно интегрировать нейросети в&nbsp;свою жизнь<IconSpace
+      icon={7}
+      class={'w-26 -rotate-11'}
+    />
+  </h2>
+  <div class="flex justify-between gap-8">
+    <div class="flex flex-col justify-between">
+      <AnchorButton href={'#' + ANCHOR_IDS.register} size="lg">
+        Хочу научиться<Icon name="arrow-left" className="size-6 rotate-180" />
+      </AnchorButton>
+      <span class="text-muted leading-sm tracking-tight">
+        Наведите на тезисы :)
+      </span>
+    </div>
+    <Image
+      width="795"
+      height="538"
+      src={IMAGES.girl}
+      alt="Девушка, сгенерированная ИИ"
+      class="rounded-card"
+      quality="max"
+    />
+  </div>
+  <ul>
+    {
+      THESES.map(({ description, title }) => (
+        <li class="first:[&>div]:pt-0">
+          <HoverableThesis title={title}>
+            {description.map((str) => (
+              <p class="leading-sm text-2xl tracking-tight">{str}</p>
+            ))}
+          </HoverableThesis>
+        </li>
+      ))
+    }
+  </ul>
+</section>

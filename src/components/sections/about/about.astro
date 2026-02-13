@@ -1,0 +1,47 @@
+---
+// import styles from './about.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { IconSpace, HoverableThesis } from '@/components';
+import { VideoLesson } from './videoLesson';
+import { THESES } from './about.const';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section class={cn('flex px-30 flex-col gap-16', className)} {...props}>
+  <h2 class="title">
+    Проект для амбициозных и смотрящих в будущее<IconSpace
+      icon={4}
+      class="w-30"
+    />вместе с ИИ <IconSpace icon={5} class="w-24 -rotate-158" />
+  </h2>
+  <div class="flex gap-24">
+    <div class="flex flex-col justify-between">
+      <p class="leading-sm text-2xl tracking-tight">
+        Lorem ipsum dolor sit amet consectetur. Velit velit faucibus
+        pellentesque sit. Amet scelerisque commodo non at ultrices et tempor.
+        Enim sed euismod nisl cursus etiam elementum.
+      </p>
+      <span class="text-muted leading-sm tracking-tight"
+        >Наведите на тезисы</span
+      >
+    </div>
+    <VideoLesson />
+  </div>
+  <ul>
+    {
+      THESES.map(({ description, title }) => (
+        <li class="first:[&>div]:pt-0">
+          <HoverableThesis title={title}>
+            {description.map((str) => (
+              <p class="leading-sm text-2xl tracking-tight">{str}</p>
+            ))}
+          </HoverableThesis>
+        </li>
+      ))
+    }
+  </ul>
+</section>

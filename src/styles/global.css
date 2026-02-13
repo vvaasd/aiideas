@@ -8,8 +8,9 @@
   }
 
   body {
-    @apply text-foreground font-family mx-auto font-medium;
-    @apply min-w-desktop;
+    @apply font-family text-foreground leading-sm bg-background mx-auto transition-colors;
+    @apply w-desktop;
+    @apply bg-repeat dark:bg-[url(/images/bg-dark.webp)];
   }
 
   button:not(:disabled),
