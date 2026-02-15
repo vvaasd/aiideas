@@ -1,15 +1,39 @@
-import MarqueeLib, { type MarqueeProps } from 'react-fast-marquee';
-type MarqueeComponent = React.FC<MarqueeProps>;
-const MarqueeComp =
-  ((MarqueeLib as unknown as { default: MarqueeComponent })
-    .default as MarqueeComponent) || MarqueeLib;
+import { cn } from '@/lib';
 
-type InfiniteScrollProps = MarqueeProps;
+interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+  pauseOnHover?: boolean;
+}
 
-export const Marquee = ({ children, ...props }: InfiniteScrollProps) => {
+export const Marquee = ({
+  children,
+  pauseOnHover = false,
+  className,
+  ...props
+}: MarqueeProps) => {
   return (
-    <MarqueeComp {...props} speed={200}>
-      {children}
-    </MarqueeComp>
+    <div
+      className={cn('group flex w-full overflow-hidden', className)}
+      {...props}>
+      <div
+        className={cn(
+          'animate-marquee flex shrink-0 items-center justify-around',
+          pauseOnHover && 'group-hover:paused'
+        )}>
+        {children}
+      </div>
+
+      {Array.from({ length: 2 }).map((_, index) => (
+        <div
+          key={index}
+          className={cn(
+            'animate-marquee flex shrink-0 items-center justify-around',
+            pauseOnHover && 'group-hover:paused'
+          )}
+          aria-hidden={index === 0 ? 'false' : 'true'}>
+          {children}
+        </div>
+      ))}
+    </div>
   );
 };

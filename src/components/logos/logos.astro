@@ -10,16 +10,15 @@ const { class: className, ...props } = Astro.props;
 ---
 
 <div class={cn('flex gap-4 items-center h-6', className)} {...props}>
-  <a href="/" aria-label="ИИ-идеи будущего"> </a>
   <AnchorButton
-    aria-label="росмолодежь"
+    aria-label="ИИ-идеи будущего"
     href="/"
     variant={'icon'}
     size={'icon-unset'}
     className="active:text-[#bf0]">
     <Icon name="logo" />
   </AnchorButton>
-  <div class="bg-foreground h-full w-px"></div>
+  <div class="bg-foreground h-full w-px transition-colors"></div>
   <AnchorButton
     aria-label="росмолодежь"
     href="https://fadm.gov.ru/"

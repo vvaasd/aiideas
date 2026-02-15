@@ -17,7 +17,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('border-b last:border-b-0', className)}
+      className={cn('border-b', className)}
       {...props}
     />
   );
@@ -40,7 +40,7 @@ function AccordionTrigger({
         {children}
         <Icon
           name="plus"
-          className="text-muted-foreground pointer-events-none size-8 shrink-0 translate-y-0.5 transition-transform duration-200"
+          className="pointer-events-none size-8 w-8 shrink-0 translate-y-0.5 transition-transform duration-200"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

@@ -1,0 +1,25 @@
+---
+// import styles from './register.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { Image } from 'astro:assets';
+import { IMAGES } from '@/const';
+import { RegistrationForm } from './registrationForm';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section class={cn('shrink-0 justify-between', className)} {...props}>
+  <div class="mb-4 flex">
+    <h2 class="sr-only">Регистрация</h2><Image
+      height={88}
+      width={129}
+      src={IMAGES['stickersSticker-9']}
+      class="ml-auto rotate-10"
+      alt=""
+    />
+  </div>
+  <RegistrationForm client:load />
+</section>

@@ -11,6 +11,10 @@ import stickersSticker6 from 'src/assets/images/stickers/sticker-6.png';
 import stickersSticker7 from 'src/assets/images/stickers/sticker-7.png';
 import stickersSticker8 from 'src/assets/images/stickers/sticker-8.png';
 import stickersSticker9 from 'src/assets/images/stickers/sticker-9.png';
+import teamLevMihel from 'src/assets/images/team/lev-mihel.webp';
+import teamMihailBorisenko from 'src/assets/images/team/mihail-borisenko.webp';
+import teamNikitaNazarov from 'src/assets/images/team/nikita-nazarov.webp';
+import teamPavelKudashkin from 'src/assets/images/team/pavel-kudashkin.webp';
 
 export const IMAGES = {
   'communityCommunity-girl': communityCommunityGirl,
@@ -25,4 +29,8 @@ export const IMAGES = {
   'stickersSticker-7': stickersSticker7,
   'stickersSticker-8': stickersSticker8,
   'stickersSticker-9': stickersSticker9,
+  'teamLev-mihel': teamLevMihel,
+  'teamMihail-borisenko': teamMihailBorisenko,
+  'teamNikita-nazarov': teamNikitaNazarov,
+  'teamPavel-kudashkin': teamPavelKudashkin,
 } as const;

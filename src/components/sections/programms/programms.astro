@@ -7,14 +7,14 @@ import { PROGRAMMS } from './programms.const';
 import { AnchorButton } from '@/components/ui';
 import { Icon } from '@/components';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
 <section
   id={ANCHOR_IDS.programms}
-  class={cn('px-30 mt-16', className)}
+  class={cn('px-30 py-16', className)}
   {...props}>
   <div class="flex items-end justify-between gap-2">
     <h2 class="title">Программы обучения</h2>
@@ -33,6 +33,7 @@ const { class: className, ...props } = Astro.props;
               href={href}
               variant={'icon'}
               size={'icon-lg'}
+              aria-label="Заполнить форму"
               className="active:[&>svg]:scale-[0.9] [&>svg]:transition-transform">
               <Icon name="arrow-left" className="rotate-180 size-21" />
             </AnchorButton>

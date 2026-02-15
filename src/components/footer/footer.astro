@@ -2,10 +2,98 @@
 // import styles from './footer.module.css';
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
+import { Register } from '@/components/sections/register';
+import { Icon, Logos } from '@/components';
+import { ANCHOR_IDS, CONTACTS, NAV_LINKS, SOCIALS } from '@/const';
+import { AnchorButton } from '@/components/ui';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'footer'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div class={cn('', className)} {...props}></div>
+<footer
+  id={ANCHOR_IDS.register}
+  class={cn('px-30 py-16', className)}
+  {...props}>
+  <div class="flex gap-4">
+    <Register class={'order-2'} />
+    <div class="grid grid-cols-2 gap-30">
+      <div class="flex flex-col justify-between">
+        <Logos />
+        <div>
+          <p class="leading-sm text-4xl tracking-tight">
+            Lorem ipsum dolor sit amet consectetur
+          </p>
+          <ul class="mt-9 flex gap-4">
+            {
+              SOCIALS.map(({ href, icon, label }) => (
+                <li>
+                  <AnchorButton
+                    variant="icon"
+                    size={'icon'}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    <Icon name={icon} />
+                  </AnchorButton>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col justify-between gap-4">
+        <div class="grid grid-cols-2 gap-4">
+          <nav>
+            <h3 class="text-muted">Навигация</h3>
+            <ul class="mt-10 flex flex-col gap-4">
+              {
+                NAV_LINKS.map(({ href, label }) => (
+                  <li>
+                    <AnchorButton
+                      variant={'link'}
+                      size={'none'}
+                      href={href}
+                      className="py-1 not-dark:hover:text-foreground ">
+                      {label}
+                    </AnchorButton>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <div>
+            <h3 class="text-muted">Контакты</h3>
+            <ul class="mt-10 flex flex-col gap-4">
+              {
+                CONTACTS.map(({ href, label }) => (
+                  <li>
+                    <AnchorButton
+                      variant={'link'}
+                      size={'none'}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-1 not-dark:hover:text-foreground">
+                      {label}
+                    </AnchorButton>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+        <AnchorButton
+          variant="link"
+          href="https://ladderenjoyers.ru/policy"
+          target="_blank"
+          className="block w-fit text-[10px]"
+          rel="noopener noreferrer"
+          size={'none'}>Политика конфиденциальности</AnchorButton
+        >
+      </div>
+    </div>
+  </div>
+</footer>

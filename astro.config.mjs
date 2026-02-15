@@ -40,6 +40,11 @@ export default defineConfig({
         access: 'public',
         default: 'https://example.com',
       }),
+      GOOGLE_SHEETS_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        default: 'https://example.com',
+      }),
     },
   },
   vite: {

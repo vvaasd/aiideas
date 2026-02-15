@@ -1,22 +1,28 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
-import { Icon, Logos } from '@/components';
+import { Icon, Logos, ThemeSwitcher } from '@/components';
 import { ANCHOR_IDS, NAV_LINKS } from '@/const';
 import { AnchorButton } from '@/components/ui';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'header'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
 <header
   class={cn(
-    'flex justify-between gap-6 h-20 items-center mt-6 px-30',
+    'flex justify-between gap-6 items-center pt-10.5 pb-4.5 px-30',
     className
   )}
   {...props}>
-  <Logos />
+  <div class="relative">
+    <Logos />
+    <ThemeSwitcher
+      client:load
+      className="absolute -bottom-7 left-1/2 -translate-x-1/2"
+    />
+  </div>
   <nav>
     <ul class="flex gap-6">
       {

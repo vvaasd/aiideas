@@ -3,10 +3,17 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { ANCHOR_IDS } from '@/const';
+import { IconSpace } from '@/components';
+import { MemberPicker } from './memberPicker';
 
-type Props = HTMLAttributes<'div'>;
+type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 ---
 
-<div id={ANCHOR_IDS.team} class={cn('mt-16', className)} {...props}></div>
+<section id={ANCHOR_IDS.team} class={cn('py-16 pl-30', className)} {...props}>
+  <h2 class="title">
+    Наша<IconSpace icon={8} class={'w-22 -rotate-5'} />команда
+  </h2>
+  <MemberPicker client:load className="mt-16" />
+</section>

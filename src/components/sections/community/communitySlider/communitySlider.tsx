@@ -17,7 +17,7 @@ export const CommunitySlider = () => {
         align: 'start',
         dragFree: true,
       }}>
-      <CarouselContent className="gap-2 pt-16 pb-32">
+      <CarouselContent className="gap-2 pt-16 pb-16">
         {COMMUNITIES.map(
           ({ age, imageSrc, imageAlt, tag, text, title }, index) => (
             <CarouselItem key={index} className={'basis-[389px]'}>
