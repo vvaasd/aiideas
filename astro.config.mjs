@@ -10,6 +10,8 @@ import process from 'node:process';
 import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
 
+import node from '@astrojs/node';
+
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -35,17 +37,20 @@ export default defineConfig({
         access: 'public',
         default: 'https://example.com',
       }),
-      SITE_URL_DISPLAY: envField.string({
-        context: 'client',
-        access: 'public',
-        default: 'https://example.com',
-      }),
       GOOGLE_SHEETS_URL: envField.string({
         context: 'server',
         access: 'secret',
         default: 'https://example.com',
       }),
     },
+  },
+  output: 'server',
+  adapter: node({
+    mode: 'standalone',
+  }),
+  security: {
+    checkOrigin: false, //! true if prod
+    allowedDomains: [],
   },
   vite: {
     plugins: [svgr(), tailwindcss()],

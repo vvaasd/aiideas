@@ -1,5 +1,5 @@
 ---
-import { Footer, Header } from '@/components';
+import { Footer, Header, IntersectObserver } from '@/components';
 import '../styles/index.css';
 import { SITE_URL } from 'astro:env/client';
 import { Toaster } from '@/components/ui';
@@ -86,8 +86,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <slot />
       </main>
       <Footer />
-      <Toaster client:load />
     </div>
+    <IntersectObserver />
+    <Toaster client:load />
     <script is:inline>
       (() => {
         const entries = performance.getEntriesByType('navigation');

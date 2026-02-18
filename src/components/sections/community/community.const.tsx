@@ -6,7 +6,7 @@ export const COMMUNITIES: {
   text: React.ReactNode;
   age: string;
   tag: string;
-  imageSrc: ImageMetadata;
+  image: ImageMetadata;
   imageAlt: string;
 }[] = [
   {
@@ -14,7 +14,7 @@ export const COMMUNITIES: {
     text: 'Школьники, которым важно учиться эффективнее',
     age: '14-18 лет',
     tag: 'Для школьников',
-    imageSrc: IMAGES['communityCommunity-girl'],
+    image: IMAGES['communityCommunity-girl'],
     imageAlt: 'Девушка, сгенерированная ИИ',
   },
   {
@@ -22,7 +22,7 @@ export const COMMUNITIES: {
     text: 'Школьники, которым важно учиться эффективнее эффективнее эффективнее',
     age: '14-18 лет',
     tag: 'Для школьников',
-    imageSrc: IMAGES['communityCommunity-girl'],
+    image: IMAGES['communityCommunity-girl'],
     imageAlt: 'Девушка, сгенерированная ИИ',
   },
   {
@@ -30,7 +30,7 @@ export const COMMUNITIES: {
     text: 'Школьники, которым важно учиться эффективнее',
     age: '14-18 лет',
     tag: 'Для школьников',
-    imageSrc: IMAGES['communityCommunity-girl'],
+    image: IMAGES['communityCommunity-girl'],
     imageAlt: 'Девушка, сгенерированная ИИ',
   },
   {
@@ -38,7 +38,7 @@ export const COMMUNITIES: {
     text: 'Школьники. ',
     age: '14-18 лет',
     tag: 'Для школьников',
-    imageSrc: IMAGES['communityCommunity-girl'],
+    image: IMAGES['communityCommunity-girl'],
     imageAlt: 'Девушка, сгенерированная ИИ',
   },
   {
@@ -46,7 +46,7 @@ export const COMMUNITIES: {
     text: 'Школьники, которым важно учиться эффективнее',
     age: '14-18 лет',
     tag: 'Для школьников',
-    imageSrc: IMAGES['communityCommunity-girl'],
+    image: IMAGES['communityCommunity-girl'],
     imageAlt: 'Девушка, сгенерированная ИИ',
   },
 ];

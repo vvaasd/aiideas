@@ -6,9 +6,15 @@ import { useState } from 'react';
 import { Icon } from '@/components';
 import { MemberSlider } from '../memberSlider';
 
-type MemberPickerProps = React.HTMLAttributes<HTMLDivElement>;
+type MemberPickerProps = React.HTMLAttributes<HTMLDivElement> & {
+  images: React.ImgHTMLAttributes<HTMLImageElement>[];
+};
 
-export const MemberPicker = ({ className, ...props }: MemberPickerProps) => {
+export const MemberPicker = ({
+  className,
+  images,
+  ...props
+}: MemberPickerProps) => {
   const [currentMember, setCurrentMember] = useState<Member>(MEMBERS[0]);
 
   const onSelect = (member: Member) => {
@@ -50,7 +56,7 @@ export const MemberPicker = ({ className, ...props }: MemberPickerProps) => {
           ))}
         </ul>
       </div>
-      <MemberSlider onSelect={onSelect} items={newMembers} />
+      <MemberSlider onSelect={onSelect} items={newMembers} images={images} />
     </div>
   );
 };

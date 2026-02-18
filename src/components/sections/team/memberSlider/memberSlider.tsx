@@ -10,9 +10,17 @@ import {
 } from '@/components/ui';
 import { useState } from 'react';
 
-type MemberSliderProps = { items: Member[]; onSelect: (item: Member) => void };
+type MemberSliderProps = {
+  items: Member[];
+  onSelect: (item: Member) => void;
+  images: React.ImgHTMLAttributes<HTMLImageElement>[][];
+};
 
-export const MemberSlider = ({ items, onSelect }: MemberSliderProps) => {
+export const MemberSlider = ({
+  items,
+  images,
+  onSelect,
+}: MemberSliderProps) => {
   const [api, setApi] = useState<CarouselApi>();
 
   return (
@@ -42,7 +50,7 @@ export const MemberSlider = ({ items, onSelect }: MemberSliderProps) => {
                 <img
                   width="390"
                   height="538"
-                  src={member.photo.src}
+                  {...images[member.index]}
                   alt={member.name}
                   className="absolute top-1/2 left-1/2 h-full w-[390px]! max-w-none -translate-x-1/2 -translate-y-1/2"
                 />

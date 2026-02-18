@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'tailwindcss-intersect';
 @import './theme.css';
 @import './global.css';
 
