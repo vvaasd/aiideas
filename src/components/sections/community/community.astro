@@ -14,13 +14,12 @@ const optimizedImages = await Promise.all(
 ---
 
 <section class={cn('pt-16 ', className)} {...props}>
-  <div class="intersect:opacity-100 opacity-0 transition-opacity duration-1000">
-    <div class="flex items-end gap-2 px-30">
-      <h2 class="title text-[94px]">Сообщество, смотрящее в&nbsp;будущее</h2>
-      <p class="leading-sm text-secondary mb-2 max-w-[185px] tracking-tight">
-        Нейросети не&nbsp;волшебство, а&nbsp;часть жизни
-      </p>
-    </div>
-    <CommunitySlider client:visible images={optimizedImages} />
+  <div
+    class="not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex items-end gap-2 px-30">
+    <h2 class="title text-[94px]">Сообщество, смотрящее в&nbsp;будущее</h2>
+    <p class="leading-sm text-secondary mb-2 max-w-[185px] tracking-tight">
+      Нейросети не&nbsp;волшебство, а&nbsp;часть жизни
+    </p>
   </div>
+  <CommunitySlider client:visible images={optimizedImages} />
 </section>

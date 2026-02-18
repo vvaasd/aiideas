@@ -17,7 +17,8 @@ const { class: className, ...props } = Astro.props;
   )}
   {...props}>
   <div></div>
-  <div class="text-center">
+  <div
+    class="motion-delay-100 motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25 text-center">
     <div class="flex justify-center">
       <div
         class="text-accent leading-sm shadow-tag w-fit rounded-full px-5 py-[10px] text-sm transition-all">
@@ -40,9 +41,11 @@ const { class: className, ...props } = Astro.props;
       />Начать обучение
     </AnchorButton>
   </div>
-  <div class="shadow-panel mt-8 rounded-full py-4 transition-shadow">
-    <Marquee>
-      <ul>
+  <div
+    class="motion-delay-100 motion-ease-spring-bouncy motion-scale-x-in-[30%] motion-scale-y-in-90">
+    <Marquee class="shadow-panel mt-8 rounded-full py-4 transition-shadow">
+      <ul
+        class="motion-timing-spring-smooth motion-preset-focus motion-duration-500 motion-delay-200 flex items-center gap-1">
         {
           NEURONS.map((neuron) => (
             <li class="mr-16 inline text-sm tracking-tight">{neuron}</li>

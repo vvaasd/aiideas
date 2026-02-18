@@ -24,6 +24,7 @@
   --color-secondary-foreground-constant: var(--secondary-foreground-constant);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted-sm: var(--muted-sm);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -51,14 +52,23 @@
   --shadow-tag: var(--shadow-tag);
 
   --animate-marquee: marquee 5s linear infinite;
-}
+  --animate-shimmer: shimmer 10s linear infinite;
 
-@keyframes marquee {
-  from {
-    transform: translateX(0);
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
   }
-  to {
-    transform: translateX(-100%);
+  @keyframes shimmer {
+    from {
+      background-position: 400% center;
+    }
+    to {
+      background-position: -400% center;
+    }
   }
 }
 
@@ -80,6 +90,7 @@
   --primary-foreground: #bdf522;
   --secondary: rgba(0, 0, 0, 0.7);
   --secondary-foreground: rgba(255, 255, 255, 0.7);
+  --muted-sm: rgba(0, 0, 0, 0.5);
   --muted: rgba(0, 0, 0, 0.4);
   --muted-foreground: rgba(255, 255, 255, 0.4);
   --accent: rgba(0, 0, 0, 0.7);
@@ -121,6 +132,7 @@
   --primary-foreground: #bdf522;
   --secondary: rgba(255, 255, 255, 0.7);
   --secondary-foreground: rgba(0, 0, 0, 0.7);
+  --muted-sm: rgba(255, 255, 255, 0.5);
   --muted: rgba(255, 255, 255, 0.4);
   --muted-foreground: rgba(0, 0, 0, 0.4);
   --accent: rgba(255, 255, 255, 0.7);

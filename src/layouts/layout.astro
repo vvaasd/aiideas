@@ -81,7 +81,9 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       class="absolute -z-10 size-full bg-[url(/images/bg-dark.webp)] bg-repeat opacity-0 transition-opacity duration-300 dark:opacity-100">
     </div>
     <div class="w-desktop mx-auto">
-      <Header />
+      <Header
+        class="motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25"
+      />
       <main>
         <slot />
       </main>
