@@ -9,7 +9,6 @@ import sitemap from '@astrojs/sitemap';
 import process from 'node:process';
 import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
-
 import node from '@astrojs/node';
 
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');

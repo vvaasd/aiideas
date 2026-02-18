@@ -22,11 +22,14 @@
 }
 
 @utility text-shimmer {
+  --shimmer-from: var(--color-muted);
+  --shimmer-to: var(--color-muted-sm);
+
   background: linear-gradient(
     90deg,
-    var(--color-muted) 40%,
-    var(--color-muted-sm) 50%,
-    var(--color-muted) 60%
+    var(--shimmer-from) 40%,
+    var(--shimmer-to) 50%,
+    var(--shimmer-from) 60%
   );
   background-size: 200% auto;
   background-clip: text;
