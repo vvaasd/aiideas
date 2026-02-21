@@ -47,11 +47,33 @@ export const SOCIALS: { label: string; href: string; icon: IconName }[] = [
 
 export const CONTACTS: { label: string; href: string }[] = [
   {
-    label: 'nikitanaz12@gmail.com',
-    href: 'mailto:nikitanaz12@gmail.com',
-  },
-  {
     label: 'Никита Назаров',
     href: 'https://t.me/bugs_are_unavoidable',
+  },
+  {
+    label: 't.me/ladder_enjoyers',
+    href: 'https://t.me/ladder_enjoyers',
+  },
+  {
+    label: 'vk.com/ladder_enjoyers',
+    href: 'https://vk.com/ladder_enjoyers',
+  },
+];
+
+export const PARTNERS: { label: string; href: string; icon: IconName }[] = [
+  {
+    label: 'Сибирский федеральный университет (СФУ)',
+    href: 'https://www.sfu-kras.ru/',
+    icon: 'sfu',
+  },
+  {
+    label: 'росмолодежь',
+    href: 'https://fadm.gov.ru/',
+    icon: 'rosmolodej',
+  },
+  {
+    label: 'Ladder Enjoyers (Ладдер Энджоерс)',
+    href: 'https://fadm.gov.ru/',
+    icon: 'ladderenjoyers',
   },
 ];

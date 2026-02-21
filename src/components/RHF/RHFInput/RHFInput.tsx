@@ -4,6 +4,7 @@ import type { RHFInputProps } from './RHFInput.types';
 
 export const RHFInput = <T extends FieldValues>({
   name,
+  hasError,
   ...props
 }: RHFInputProps<T>) => {
   const { control } = useFormContext();
@@ -12,7 +13,15 @@ export const RHFInput = <T extends FieldValues>({
     <Controller
       name={name}
       control={control}
-      render={({ field }) => <Input {...field} {...props} />}
+      render={({ field }) => (
+        <Input
+          {...field}
+          data-empty={!field.value}
+          data-error={hasError}
+          value={field.value ?? ''}
+          {...props}
+        />
+      )}
     />
   );
 };

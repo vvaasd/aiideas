@@ -16,8 +16,13 @@ const optimizedImages = await Promise.all(
 ---
 
 <section id={ANCHOR_IDS.team} class={cn('py-16 pl-30', className)} {...props}>
-  <h2 class="title">
+  <h2
+    class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
     Наша<IconSpace icon={8} class={'w-22 -rotate-5'} />команда
   </h2>
-  <MemberPicker client:visible className="mt-16" images={optimizedImages} />
+  <MemberPicker
+    client:visible
+    className="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 mt-16"
+    images={optimizedImages}
+  />
 </section>

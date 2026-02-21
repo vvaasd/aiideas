@@ -1,6 +1,4 @@
 import type { CheckboxProps } from '@/components/ui';
-import type { Path } from 'react-hook-form';
+import type { RHFElementProps } from '@/types';
 
-export type RHFCheckboxProps<T> = CheckboxProps & {
-  name: Path<T>;
-};
+export type RHFCheckboxProps<T> = CheckboxProps & RHFElementProps<T>;

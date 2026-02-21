@@ -4,7 +4,6 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { IconSpace, HoverableThesis } from '@/components';
 import { VideoLesson } from './videoLesson';
-import { THESES } from './about.const';
 import { ANCHOR_IDS } from '@/const';
 
 type Props = HTMLAttributes<'section'>;
@@ -17,7 +16,7 @@ const { class: className, ...props } = Astro.props;
   class={cn('flex px-30 flex-col gap-16 py-16', className)}
   {...props}>
   <h2
-    class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade motion-duration-1000">
+    class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
     Проект для амбициозных и смотрящих в будущее<IconSpace
       icon={4}
       class="w-30"
@@ -34,25 +33,39 @@ const { class: className, ...props } = Astro.props;
         pellentesque sit. Amet scelerisque commodo non at ultrices et tempor.
         Enim sed euismod nisl cursus etiam elementum.
       </p>
-      <span class="text-muted leading-sm text-shimmer tracking-tight"
-        >Наведите на тезисы</span
-      >
+      <span class="text-muted leading-sm text-shimmer tracking-tight">
+        Наведите на тезисы
+      </span>
     </div>
     <VideoLesson
-      class={'motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0'}
+      class={'intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0'}
     />
   </div>
   <ul>
-    {
-      THESES.map(({ description, title }) => (
-        <li class="first:[&>div]:pt-0">
-          <HoverableThesis title={title}>
-            {description.map((str) => (
-              <p class="leading-sm text-2xl tracking-tight">{str}</p>
-            ))}
-          </HoverableThesis>
-        </li>
-      ))
-    }
+    <li class="first:[&>div]:">
+      <HoverableThesis
+        title={'Игровые интенсивы для\u00A0школьников и\u00A0техникумов'}
+        class="leading-sm pt-0 text-2xl tracking-tight">
+        <p>
+          Однодневный игровой интенсив для школьников и&nbsp;студентов СПО, где
+          вы научитесь:
+        </p>
+        <ul class="list-inside list-disc pl-5">
+          <li>программировать через API</li>
+          <li>управлять персонажами в трёх играх</li>
+          <li>работать с ИИ</li>
+        </ul>
+        <p class="mb-2">Финалисты попадают в турнир на базе СФУ.</p>
+      </HoverableThesis>
+    </li>
+    <li class="first:[&>div]:">
+      <HoverableThesis
+        title={'Занятия для\u00A0студентов, которые хотят создавать свои проекты'}
+        class="pt-0">
+        <p>Занятия для студентов, которые хотят делать свои&nbsp;проекты.</p>
+        <p>Разработка, архитектура, инструменты.</p>
+        <p class="mb-2">Помогаем превратить идею в работающий продукт.</p>
+      </HoverableThesis>
+    </li>
   </ul>
 </section>

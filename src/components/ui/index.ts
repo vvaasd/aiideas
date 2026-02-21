@@ -1,3 +1,4 @@
+export { buttonVariants } from './buttonVariants';
 export { Button } from './button';
 export { InsideGlassButton } from './insideGlassButton';
 export { AnchorButton } from './anchorButton';

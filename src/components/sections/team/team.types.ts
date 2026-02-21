@@ -4,8 +4,12 @@ export type Member = {
   index: number;
   name: string;
   position: string;
-  items: { title: string; text: React.ReactNode }[];
   photo: ImageMetadata;
+  about: {
+    hobby: React.ReactNode;
+    ai: string[];
+    slogan: React.ReactNode;
+  };
 };
 
 export type MemberIndex = Range<0, 4>;

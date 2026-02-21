@@ -4,8 +4,9 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { Register } from '@/components/sections/register';
 import { Icon, Logos } from '@/components';
-import { ANCHOR_IDS, CONTACTS, NAV_LINKS, SOCIALS } from '@/const';
+import { ANCHOR_IDS, CONTACTS, IMAGES, NAV_LINKS, SOCIALS } from '@/const';
 import { AnchorButton } from '@/components/ui';
+import { Image } from 'astro:assets';
 
 type Props = HTMLAttributes<'footer'>;
 
@@ -16,8 +17,11 @@ const { class: className, ...props } = Astro.props;
   id={ANCHOR_IDS.register}
   class={cn('px-30 py-16', className)}
   {...props}>
-  <div class="flex gap-4">
-    <Register class={'order-2'} />
+  <div
+    class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex gap-4">
+    <Register
+      class={'order-2 intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0 intersect:motion-preset-flomoji-🚀'}
+    />
     <div class="grid grid-cols-2 gap-30">
       <div class="flex flex-col justify-between">
         <Logos />
@@ -46,24 +50,33 @@ const { class: className, ...props } = Astro.props;
       </div>
       <div class="flex flex-col justify-between gap-4">
         <div class="grid grid-cols-2 gap-4">
-          <nav>
-            <h3 class="text-muted">Навигация</h3>
-            <ul class="mt-10 flex flex-col gap-4">
-              {
-                NAV_LINKS.map(({ href, label }) => (
-                  <li>
-                    <AnchorButton
-                      variant={'link'}
-                      size={'none'}
-                      href={href}
-                      className="py-1 not-dark:hover:text-foreground ">
-                      {label}
-                    </AnchorButton>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
+          <div>
+            <nav>
+              <h3 class="text-muted">Навигация</h3>
+              <ul class="mt-10 flex flex-col gap-4">
+                {
+                  NAV_LINKS.map(({ href, label }) => (
+                    <li>
+                      <AnchorButton
+                        variant={'link'}
+                        size={'none'}
+                        href={href}
+                        className="py-1 not-dark:hover:text-foreground ">
+                        {label}
+                      </AnchorButton>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+            <Image
+              height={88}
+              width={129}
+              src={IMAGES['stickersSticker-9']}
+              class="mt-4 rotate-10"
+              alt=""
+            />
+          </div>
           <div>
             <h3 class="text-muted">Контакты</h3>
             <ul class="mt-10 flex flex-col gap-4">

@@ -13,7 +13,7 @@ import { useState } from 'react';
 type MemberSliderProps = {
   items: Member[];
   onSelect: (item: Member) => void;
-  images: React.ImgHTMLAttributes<HTMLImageElement>[][];
+  images: React.ImgHTMLAttributes<HTMLImageElement>[];
 };
 
 export const MemberSlider = ({
@@ -36,9 +36,12 @@ export const MemberSlider = ({
           <CarouselItem
             key={member.name}
             className={
-              'basis-[186px] first:basis-[390px] first:[&>li]:w-[390px]'
+              'basis-[186px] first:basis-[360px] first:[&>li]:w-[360px]'
             }>
-            <li className="rounded-card relative h-[538px] w-[186px] overflow-hidden">
+            <li
+              className={
+                'rounded-card relative h-[538px] w-[186px] overflow-hidden'
+              }>
               <Button
                 size={'none'}
                 variant={'ghost'}
@@ -52,7 +55,7 @@ export const MemberSlider = ({
                   height="538"
                   {...images[member.index]}
                   alt={member.name}
-                  className="absolute top-1/2 left-1/2 h-full w-[390px]! max-w-none -translate-x-1/2 -translate-y-1/2"
+                  className="absolute top-1/2 left-1/2 h-full w-[360px]! max-w-none -translate-x-1/2 -translate-y-1/2"
                 />
               </Button>
             </li>

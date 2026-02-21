@@ -48,8 +48,26 @@ export default defineConfig({
     mode: 'standalone',
   }),
   security: {
-    checkOrigin: false, //! true if prod
-    allowedDomains: [],
+    checkOrigin: false,
+    allowedDomains: [
+      {
+        hostname: new URL(env.SITE_URL).hostname,
+        protocol: 'https',
+      },
+      {
+        hostname: new URL(env.SITE_URL).hostname,
+        protocol: 'http',
+      },
+      {
+        hostname: 'localhost',
+        protocol: 'http',
+      },
+      {
+        hostname: 'localhost',
+        protocol: 'http',
+        port: '8002',
+      },
+    ],
   },
   vite: {
     plugins: [svgr(), tailwindcss()],

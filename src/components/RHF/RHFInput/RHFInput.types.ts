@@ -1,5 +1,4 @@
-import type { Path } from 'react-hook-form';
+import type { RHFElementProps } from '@/types';
 
-export type RHFInputProps<T> = React.ComponentProps<'input'> & {
-  name: Path<T>;
-};
+export type RHFInputProps<T> = React.ComponentProps<'input'> &
+  RHFElementProps<T>;

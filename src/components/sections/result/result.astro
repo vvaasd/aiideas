@@ -3,9 +3,8 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { ANCHOR_IDS, IMAGES } from '@/const';
-import { HoverableThesis, Icon, IconSpace } from '@/components';
+import { Icon, IconSpace } from '@/components';
 import { AnchorButton } from '@/components/ui';
-import { THESES } from './result.const';
 import { Image } from 'astro:assets';
 
 type Props = HTMLAttributes<'section'>;
@@ -17,41 +16,35 @@ const { class: className, ...props } = Astro.props;
   id={ANCHOR_IDS.result}
   class={cn('px-30 flex flex-col gap-16 py-16', className)}
   {...props}>
-  <h2 class="title">
-    Вы научитесь граммотно интегрировать нейросети в&nbsp;свою жизнь<IconSpace
-      icon={7}
-      class={'w-26 -rotate-11'}
-    />
+  <h2
+    class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
+    Вы научитесь грамотно использовать нейросети <span
+      class="text-primary text-[80px]">для&nbsp;обучения и&nbsp;работы</span
+    ><IconSpace icon={7} class={'w-26 -rotate-11'} />
   </h2>
-  <div class="flex justify-between gap-8">
-    <div class="flex flex-col justify-between">
+  <div class="flex justify-between gap-16">
+    <div
+      class="motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0 flex flex-col gap-10">
       <AnchorButton href={'#' + ANCHOR_IDS.register} size="lg">
         Хочу научиться<Icon name="arrow-left" className="size-6 rotate-180" />
       </AnchorButton>
-      <span class="text-shimmer text-muted leading-sm tracking-tight">
-        Наведите на тезисы :)
-      </span>
+      <p class="leading-sm text-xl tracking-tight">
+        Ученикам доступен искусственный интеллект, но&nbsp;действует
+        ограничение: 1&nbsp;запрос раз&nbsp;в&nbsp;15&nbsp;минут, поэтому
+        мы&nbsp;отдельно проводим лекцию по&nbsp;промпт-инжинирингу
+        и&nbsp;планированию запросов. <br /><br />Чтобы дети учились
+        использовать искусственный интеллект правильно, не&nbsp;полагаясь
+        на&nbsp;нейронные сеты на&nbsp;100%, а&nbsp;погружались в&nbsp;проектную
+        работу и&nbsp;понимали в&nbsp;чём заключается суть алгоритмической игры.
+      </p>
     </div>
     <Image
       width="795"
       height="534"
-      src={IMAGES.girl}
-      alt="Девушка, сгенерированная ИИ"
-      class="rounded-card"
+      src={IMAGES.teamTeam}
+      alt="Команда ИИдеи-будущего"
+      class="rounded-card intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0"
       quality="max"
     />
   </div>
-  <ul>
-    {
-      THESES.map(({ description, title }) => (
-        <li class="first:[&>div]:pt-0">
-          <HoverableThesis title={title}>
-            {description.map((str) => (
-              <p class="leading-sm text-2xl tracking-tight">{str}</p>
-            ))}
-          </HoverableThesis>
-        </li>
-      ))
-    }
-  </ul>
 </section>

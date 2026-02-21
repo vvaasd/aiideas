@@ -22,8 +22,8 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
         align: 'start',
         dragFree: true,
       }}>
-      <CarouselContent className={'my-16 gap-2'}>
-        {COMMUNITIES.map(({ age, imageAlt, tag, text, title }, index) => (
+      <CarouselContent className={'my-16 gap-4'}>
+        {COMMUNITIES.map(({ age, tag, text, title }, index) => (
           <CarouselItem
             key={index}
             className={cn('basis-[389px]', {
@@ -60,7 +60,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
               </div>
 
               <div className="rounded-card relative h-[303px] overflow-hidden">
-                <img {...images[index]} alt={imageAlt} className="size-auto" />
+                <img {...images[index]} alt={title} className="size-auto" />
                 <AnchorButton
                   variant={'glass'}
                   href={'#' + ANCHOR_IDS.programms}

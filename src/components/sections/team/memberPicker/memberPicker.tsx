@@ -1,6 +1,6 @@
 // import styles from './memberPicker.module.css';
 import type { Member } from '../team.types';
-import { MEMBERS } from '../team.const';
+import { ABOUT_TITLES, MEMBERS } from '../team.const';
 import { cn } from '@/lib';
 import { useState } from 'react';
 import { Icon } from '@/components';
@@ -28,30 +28,46 @@ export const MemberPicker = ({
     }
   });
 
+  const { about } = currentMember;
+
   return (
-    <div className={cn('flex gap-4', className)} {...props}>
+    <div className={cn('flex gap-8', className)} {...props}>
       <div
         key={currentMember.name}
         className={cn(
-          'w-[390px] shrink-0',
+          'w-[400px] shrink-0',
           'animate-in fade-in slide-in-from-left-8 transition-opacity duration-700'
         )}>
         <h3 className="leading-sm text-4xl tracking-tight">
           {currentMember.name}
         </h3>
         <div className="leading-sm text-muted mt-4 text-2xl tracking-tight transition-colors">
-          {currentMember.position}
+          Организатор проекта
         </div>
         <ul className="mt-16 flex flex-col gap-10">
-          {currentMember.items.map(({ text, title }, index) => (
-            <li key={index} className="max-w-2/3">
+          {Array.from({ length: 3 }).map((_, index) => (
+            <li key={index}>
               <div className="flex items-center gap-4">
                 <Icon name="star" className="size-11" />
-                <h4 className="leading-sm text-2xl tracking-tight">{title}</h4>
+                <h4 className="leading-sm max-w-3/5 text-2xl tracking-tight">
+                  {ABOUT_TITLES[index]}
+                </h4>
               </div>
-              <p className="leading-sm text-muted mt-4 tracking-tight transition-colors">
-                {text}
-              </p>
+              {index !== 1 ? (
+                <p className="leading-sm text-muted mt-4 tracking-tight transition-colors">
+                  {index === 0 ? about.hobby : about.slogan}
+                </p>
+              ) : (
+                <ul className="mt-4 list-disc">
+                  {about.ai.map((item, index) => (
+                    <li
+                      key={index}
+                      className="leading-sm text-muted ml-4 tracking-tight transition-colors">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

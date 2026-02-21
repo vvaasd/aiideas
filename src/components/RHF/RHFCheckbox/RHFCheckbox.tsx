@@ -6,6 +6,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 export const RHFCheckbox = <T extends FieldValues>({
   name,
   children,
+  hasError,
   ...props
 }: RHFCheckboxProps<T>) => {
   const { control } = useFormContext();
@@ -16,6 +17,7 @@ export const RHFCheckbox = <T extends FieldValues>({
       control={control}
       render={({ field: { value, onChange } }) => (
         <Checkbox
+          data-error={hasError}
           checked={Boolean(value)}
           onCheckedChange={onChange}
           {...props}>

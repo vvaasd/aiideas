@@ -26,8 +26,11 @@ function AccordionItem({
 function AccordionTrigger({
   className,
   children,
+  insteadCross,
   ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+}: React.ComponentProps<typeof AccordionPrimitive.Trigger> & {
+  insteadCross?: React.ReactNode;
+}) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
@@ -38,10 +41,14 @@ function AccordionTrigger({
         )}
         {...props}>
         {children}
-        <Icon
-          name="plus"
-          className="pointer-events-none size-8 w-8 shrink-0 translate-y-0.5 transition-transform duration-200"
-        />
+        {insteadCross ? (
+          <>{insteadCross}</>
+        ) : (
+          <Icon
+            name="plus"
+            className="pointer-events-none size-8 w-8 shrink-0 translate-y-0.5 transition-transform duration-200"
+          />
+        )}
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

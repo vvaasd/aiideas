@@ -1,37 +1,73 @@
-export const FAQ: { question: React.ReactNode; answer: React.ReactNode }[] = [
+export const FAQ: {
+  question: React.ReactNode;
+  answer: React.ReactNode;
+  secondAnswer?: React.ReactNode;
+}[] = [
   {
     question: <>Как часто будут занятия?</>,
     answer: (
       <>
-        Lorem ipsum dolor sit amet consectetur. Sed volutpat habitant sapien
-        fringilla orci turpis proin mauris odio.
+        Для&nbsp;школьников — однодневный интенсив в&nbsp;день приезда
+        в&nbsp;школу.
+      </>
+    ),
+    secondAnswer: (
+      <>
+        Для&nbsp;студентов — месяц проектной работы (занятия по&nbsp;2–3 часа).
       </>
     ),
   },
   {
-    question: <>Как часто будут занятия?</>,
+    question: <>Когда будут проходить интенсивы?</>,
     answer: (
       <>
-        Lorem ipsum dolor sit amet consectetur. Sed volutpat habitant sapien
-        fringilla orci turpis proin mauris odio.
+        С&nbsp;10 по&nbsp;22 марта
+        <br />
+        Более подробное расписание — позже в&nbsp;наших группах ВК.
       </>
     ),
   },
   {
-    question: <>Как часто будут занятия?</>,
+    question: <>Как долго будут интенсивы?</>,
     answer: (
       <>
-        Lorem ipsum dolor sit amet consectetur. Sed volutpat habitant sapien
-        fringilla orci turpis proin mauris odio.
+        Интенсивы рассчитаны на&nbsp;один день. Участники, которые покажут
+        лучшие результаты, будут приглашены на&nbsp;финальный день
+        в&nbsp;университет.
       </>
     ),
   },
   {
-    question: <>Как часто будут занятия?</>,
+    question: <>Чему конкретно мы будем учиться?</>,
     answer: (
       <>
-        Lorem ipsum dolor sit amet consectetur. Sed volutpat habitant sapien
-        fringilla orci turpis proin mauris odio.
+        Школьники на&nbsp;интенсивах научатся программировать и&nbsp;решать
+        сложные задачи с&nbsp;помощью искусственного интеллекта.
+      </>
+    ),
+    secondAnswer: (
+      <>
+        Студенты в&nbsp;ходе занятий освоят анализ рынка, создание проектов
+        и&nbsp;их проработку в&nbsp;сферах разработки, маркетинга
+        и&nbsp;планирования.
+      </>
+    ),
+  },
+  {
+    question: <>Можно ли позвать друзей?</>,
+    answer: (
+      <>
+        Конечно! Можно заранее договориться и&nbsp;объединиться в&nbsp;команду.
+      </>
+    ),
+  },
+  {
+    question: <>В&nbsp;моей школе не&nbsp;проводятся интенсивы, что делать?</>,
+    answer: (
+      <>
+        Можно регистрироваться с&nbsp;друзьями. При&nbsp;высоком уровне
+        активности проведем для&nbsp;вас отдельный отборочный день
+        в&nbsp;университете.
       </>
     ),
   },

@@ -5,7 +5,7 @@ import { cn } from '@/lib';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Label, Button, AnchorButton } from '@/components/ui';
-import { RHFCheckbox, RHFInput } from '@/components/RHF';
+import { RHFCheckbox, RHFInput, RHFInputDate } from '@/components/RHF';
 import { toast } from 'sonner';
 import { Loader2 } from 'lucide-react';
 
@@ -17,7 +17,6 @@ export const RegistrationForm = ({
 }: RegistrationFormProps) => {
   const methods = useForm<RegistrationFormData>({
     resolver: zodResolver(registrationSchema),
-    defaultValues: { fullName: '', email: '', phone: '' },
     mode: 'onSubmit',
     criteriaMode: 'all',
     shouldUseNativeValidation: false,
@@ -28,7 +27,7 @@ export const RegistrationForm = ({
   const {
     handleSubmit,
     reset,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
 
   const onSubmit = async (data: RegistrationFormData) => {
@@ -63,17 +62,40 @@ export const RegistrationForm = ({
     <FormProvider {...methods}>
       <form
         className={cn('max-w-[288px]', className)}
-        onSubmit={handleSubmit(onSubmit, (error) => {
-          console.log(error);
-          onValidationError();
-        })}
+        onSubmit={handleSubmit(onSubmit, onValidationError)}
         {...props}>
         <div className="flex flex-col gap-2">
-          <RHFInput<RegistrationFormData> name="fullName" placeholder="ФИО" />
-          <RHFInput<RegistrationFormData> name="email" placeholder="Email" />
           <RHFInput<RegistrationFormData>
-            name="phone"
-            placeholder="Номер телефона"
+            name="fullName"
+            placeholder="ФИО*"
+            hasError={Boolean(errors.fullName)}
+          />
+          <div className="group relative">
+            <RHFInputDate<RegistrationFormData>
+              name="birthdate"
+              placeholder="Дата рождения*"
+              hasError={Boolean(errors.birthdate)}
+            />
+          </div>
+          <RHFInput<RegistrationFormData>
+            name="email"
+            placeholder="Email*"
+            hasError={Boolean(errors.email)}
+          />
+          <RHFInput<RegistrationFormData>
+            name="link"
+            placeholder="Ссылка Telegram\ВК*"
+            hasError={Boolean(errors.email)}
+          />
+          <RHFInput<RegistrationFormData>
+            name="institute"
+            placeholder="Образовательное учреждение"
+            hasError={Boolean(errors.institute)}
+          />
+          <RHFInput<RegistrationFormData>
+            name="oragization"
+            placeholder="Название организации"
+            hasError={Boolean(errors.oragization)}
           />
         </div>
         <Button
@@ -87,7 +109,10 @@ export const RegistrationForm = ({
           )}
         </Button>
         <Label className="leading-sm text-muted mt-3 text-[10px] tracking-tight">
-          <RHFCheckbox<RegistrationFormData> name="policy" />
+          <RHFCheckbox<RegistrationFormData>
+            name="policy"
+            hasError={Boolean(errors.policy)}
+          />
           <div>
             Я подтверждаю, что я ознакомился
             <br />
