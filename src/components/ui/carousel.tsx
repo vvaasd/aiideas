@@ -207,7 +207,7 @@ function CarouselMoveButton({
   direction,
   className,
   variant = 'default',
-  size = 'icon',
+  size = 'icon-lg',
   ...props
 }: CarouselMoveButtonProps) {
   const { scrollPrev, canScrollPrev, scrollNext, canScrollNext } =
@@ -220,14 +220,17 @@ function CarouselMoveButton({
       variant={variant}
       size={size}
       className={cn(
-        'bg-white-t10 text-white-t60 hover:bg-red-t10 hover:text-red active:bg-white-t10 active:text-red disabled:bg-white-t10',
+        'text-foreground dark:hover:text-primary bg-transparent disabled:bg-transparent dark:hover:bg-transparent',
         className
       )}
       disabled={isBack ? !canScrollPrev : !canScrollNext}
       onClick={isBack ? scrollPrev : scrollNext}
       data-slot={isBack ? 'carousel-previous' : 'carousel-next'}
       {...props}>
-      <Icon name="arrow-left" className={cn({ 'rotate-180': !isBack })} />
+      <Icon
+        name="arrow-left"
+        className={cn({ 'rotate-180': !isBack, 'size-8': size === 'icon-lg' })}
+      />
       <span className="sr-only">
         {isBack ? 'Предыдущий' : 'Следующий'}&nbsp;слайд
       </span>
@@ -240,13 +243,16 @@ const CarouselMoveButtons = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      'max-desktop:px-6 mt-4 flex items-center justify-between gap-4 px-24',
-      className
-    )}
+    className={cn('mt-4 flex items-center justify-between gap-6', className)}
     {...props}>
-    <CarouselMoveButton direction="back" />
-    <CarouselMoveButton direction="forward" />
+    <CarouselMoveButton
+      direction="back"
+      className="motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-75 not-intersect:opacity-0"
+    />
+    <CarouselMoveButton
+      direction="forward"
+      className="motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-75 not-intersect:opacity-0"
+    />
   </div>
 );
 

@@ -10,8 +10,8 @@ const { class: className, ...props } = Astro.props;
 ---
 
 <section class={cn('shrink-0 justify-between', className)} {...props}>
-  <div class="mb-4 flex">
-    <h2 class="sr-only">Регистрация</h2>
-  </div>
+  <h2 class="mb-4 text-center text-2xl leading-[1.1] tracking-tight">
+    Регистрируйся сейчас!
+  </h2>
   <RegistrationForm client:load />
 </section>

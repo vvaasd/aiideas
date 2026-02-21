@@ -44,7 +44,7 @@ export const MemberPicker = ({
         <div className="leading-sm text-muted mt-4 text-2xl tracking-tight transition-colors">
           Организатор проекта
         </div>
-        <ul className="mt-16 flex flex-col gap-10">
+        <ul className="mt-9 flex flex-col gap-10">
           {Array.from({ length: 3 }).map((_, index) => (
             <li key={index}>
               <div className="flex items-center gap-4">
@@ -54,7 +54,7 @@ export const MemberPicker = ({
                 </h4>
               </div>
               {index !== 1 ? (
-                <p className="leading-sm text-muted mt-4 tracking-tight transition-colors">
+                <p className="leading-sm text-muted mt-4 tracking-tight text-balance transition-colors">
                   {index === 0 ? about.hobby : about.slogan}
                 </p>
               ) : (

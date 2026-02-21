@@ -7,6 +7,7 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
+  CarouselMoveButtons,
 } from '@/components/ui';
 import { useState } from 'react';
 
@@ -36,7 +37,7 @@ export const MemberSlider = ({
           <CarouselItem
             key={member.name}
             className={
-              'basis-[186px] first:basis-[360px] first:[&>li]:w-[360px]'
+              'basis-[186px] first:basis-[360px] first:[&>div]:w-[360px]'
             }>
             <div
               className={
@@ -47,7 +48,7 @@ export const MemberSlider = ({
                 variant={'ghost'}
                 aria-label={member.position + ' ' + member.name}
                 onClick={() => {
-                  api?.scrollPrev();
+                  api?.scrollTo(0);
                   onSelect(member);
                 }}>
                 <img
@@ -62,6 +63,7 @@ export const MemberSlider = ({
           </CarouselItem>
         ))}
       </CarouselContent>
+      <CarouselMoveButtons className="absolute -top-36 right-30" />
     </Carousel>
   );
 };

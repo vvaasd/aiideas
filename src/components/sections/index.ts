@@ -6,3 +6,4 @@ export { Programms } from './programms';
 export { Result } from './result';
 export { Team } from './team';
 export { Faq } from './faq';
+export { Register } from './register';
