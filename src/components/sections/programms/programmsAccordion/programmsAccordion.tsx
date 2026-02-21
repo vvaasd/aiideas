@@ -13,21 +13,21 @@ import {
 export const ProgrammsAccordion = () => {
   return (
     <Accordion type="multiple" className="mt-16">
-      {PROGRAMMS.map(({ description, href, name, type }, index) => (
+      {PROGRAMMS.map(({ description, name, type }, index) => (
         <dl
           key={index}
-          className="not-intersect:opacity-0 intersect:motion-ease-spring-smooth intersect:motion-scale-x-in-30 mt-10 first:mt-0"
+          className="intersect-once not-intersect:opacity-0 intersect:motion-ease-spring-smooth intersect:motion-scale-x-in-30 mt-10 first:mt-0"
           suppressHydrationWarning>
           <AccordionItem
             value={'item-' + index}
             suppressHydrationWarning
-            className="not-intersect:opacity-0 intersect:motion-timing-spring-smooth intersect:motion-preset-focus intersect:motion-duration-500 intersect:motion-delay-100 group border-b-secondary transition-colors duration-200">
+            className="intersect-once not-intersect:opacity-0 intersect:motion-timing-spring-smooth intersect:motion-preset-focus intersect:motion-duration-500 intersect:motion-delay-100 group border-b-secondary transition-colors duration-200">
             <dt>
               <AccordionTrigger
                 className="items-center pt-0 pb-10 hover:no-underline"
                 insteadCross={
-                  <AnchorButton href={href} size={'lg'}>
-                    Подробнее
+                  <AnchorButton size={'lg'} asChild>
+                    <div>Подробнее</div>
                   </AnchorButton>
                 }>
                 <div className="flex items-center gap-4">

@@ -1,3 +1,4 @@
+import { Slot } from '@radix-ui/react-slot';
 import { type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/index';
 import { buttonVariants } from './buttonVariants';
@@ -6,10 +7,16 @@ export function AnchorButton({
   className,
   variant,
   size,
+  asChild = false,
   ...props
-}: React.ComponentProps<'a'> & VariantProps<typeof buttonVariants>) {
+}: React.ComponentProps<'a'> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+  }) {
+  const Comp = asChild ? Slot : 'a';
+
   return (
-    <a
+    <Comp
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}

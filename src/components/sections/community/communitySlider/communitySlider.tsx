@@ -33,7 +33,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
               'motion-delay-200': index === 2,
               'motion-delay-300': index === 3,
             })}>
-            <li
+            <div
               key={index}
               className="group rounded-card shadow-widget hover:bg-primary hover:text-foreground-constant v z-1 flex h-full w-[389px] flex-col justify-between transition-colors duration-300">
               <div className="p-8">
@@ -70,7 +70,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
                   </InsideGlassButton>
                 </AnchorButton>
               </div>
-            </li>
+            </div>
           </CarouselItem>
         ))}
       </CarouselContent>

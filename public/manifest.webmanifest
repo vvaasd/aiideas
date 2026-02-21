@@ -1,6 +1,6 @@
 {
-  "name": "ИИ-идеи будущего",
-  "short_name": "ИИ-идеи",
+  "name": "ИИдеи-будущего",
+  "short_name": "ИИдеи",
   "description": "",
   "start_url": "/",
   "scope": "/",
@@ -16,6 +16,18 @@
       "type": "image/png",
       "sizes": "96x96",
       "purpose": "any monochrome"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

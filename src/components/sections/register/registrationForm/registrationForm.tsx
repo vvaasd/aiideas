@@ -46,6 +46,7 @@ export const RegistrationForm = ({
       }
 
       toast.success('Заявка успешно отправлена!');
+      ym(106946870, 'reachGoal', 'success_submission');
       reset();
     } catch {
       toast.error('Ошибка сервера, попробуйте позже.');

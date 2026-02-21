@@ -14,6 +14,7 @@ build:
 	docker build \
 		--build-arg GOOGLE_SHEETS_URL="$(GOOGLE_SHEETS_URL)" \
 		--build-arg SITE_URL="$(SITE_URL)" \
+		--build-arg SITE_NAME="$(SITE_NAME)" \
 		-t $(IMAGE_NAME):$(TAG) .
 
 push:

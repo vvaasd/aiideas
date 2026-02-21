@@ -1,7 +1,7 @@
 export const NEURONS: string[] = [
-  'Chat GPT',
+  'ChatGPT',
   'Grok',
-  'DeepSeck',
+  'DeepSeek',
   'Krea',
   'Sora',
   'Leonardo',

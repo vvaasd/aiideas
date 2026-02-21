@@ -80,7 +80,7 @@ export const MEMBERS: [Member, Member, Member, Member] = [
           backend
         </>
       ),
-      ai: ['Gemini', 'Qweb', 'claude code'],
+      ai: ['Gemini', 'Qwen', 'claude code'],
       slogan: (
         <>
           Нейронки&nbsp;— это сильный и&nbsp;полезный инструмент, благодаря

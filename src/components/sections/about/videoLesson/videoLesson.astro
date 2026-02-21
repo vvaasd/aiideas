@@ -11,7 +11,7 @@ const { class: className, ...props } = Astro.props;
 
 <div
   class={cn(
-    'shadow-widget border-px border-foreground rounded-card relative w-[592px] shrink-0 overflow-hidden',
+    'shadow-widget border-px border-foreground rounded-card relative w-[592px] shrink-0 overflow-hidden h-fit',
     className
   )}
   id="videoLessonWrapper"
@@ -20,7 +20,7 @@ const { class: className, ...props } = Astro.props;
     id="videoLesson"
     width="592"
     height="395"
-    class="rounded-card bg-foreground-constant h-full w-full">
+    class="rounded-card bg-foreground-constant w-full">
     <source src="/video.mp4" type="video/mp4" />
     Ваш браузер не поддерживает тэг video.
   </video>

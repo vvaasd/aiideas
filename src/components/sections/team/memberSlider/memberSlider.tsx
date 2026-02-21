@@ -38,7 +38,7 @@ export const MemberSlider = ({
             className={
               'basis-[186px] first:basis-[360px] first:[&>li]:w-[360px]'
             }>
-            <li
+            <div
               className={
                 'rounded-card relative h-[538px] w-[186px] overflow-hidden'
               }>
@@ -58,7 +58,7 @@ export const MemberSlider = ({
                   className="absolute top-1/2 left-1/2 h-full w-[360px]! max-w-none -translate-x-1/2 -translate-y-1/2"
                 />
               </Button>
-            </li>
+            </div>
           </CarouselItem>
         ))}
       </CarouselContent>

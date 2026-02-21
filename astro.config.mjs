@@ -31,6 +31,11 @@ export default defineConfig({
   trailingSlash: 'never',
   env: {
     schema: {
+      SITE_NAME: envField.string({
+        context: 'client',
+        access: 'public',
+        default: 'example',
+      }),
       SITE_URL: envField.string({
         context: 'client',
         access: 'public',

@@ -15,6 +15,7 @@ export const FaqAccordion = () => {
       {FAQ.map(({ answer, secondAnswer, question }, index) => (
         <dl
           key={index}
+          suppressHydrationWarning
           className="intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0 mt-10 first:mt-0">
           <AccordionItem
             value={'item-' + index}

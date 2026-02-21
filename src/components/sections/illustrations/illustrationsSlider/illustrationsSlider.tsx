@@ -22,7 +22,7 @@ export const IllustrationsSlider = ({ images }: IllustrationsSliderProps) => {
       <CarouselContent className="gap-2 py-16">
         {images.map((attributes, index) => (
           <CarouselItem key={index} className={'basis-[409px]'}>
-            <li
+            <div
               key={index}
               className="rounded-card shadow-widget relative w-[409px] overflow-hidden">
               <img {...attributes} alt="Иллюстрация" className="size-auto" />
@@ -34,7 +34,7 @@ export const IllustrationsSlider = ({ images }: IllustrationsSliderProps) => {
                   Узнать больше
                 </InsideGlassButton>
               </AnchorButton>
-            </li>
+            </div>
           </CarouselItem>
         ))}
       </CarouselContent>
