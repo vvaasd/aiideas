@@ -11,6 +11,8 @@ import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
 import node from '@astrojs/node';
 
+import partytown from '@astrojs/partytown';
+
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +27,11 @@ export default defineConfig({
       imageDir: './src/assets/images',
       outputPath: './src/const/images.ts',
       supportedExtensions: ['.webp', '.jpg', '.jpeg', '.png', '.avif'],
+    }),
+    partytown({
+      config: {
+        forward: ['ym'],
+      },
     }),
   ],
   site: env.SITE_URL,

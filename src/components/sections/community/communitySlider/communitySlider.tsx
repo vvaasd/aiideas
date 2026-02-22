@@ -25,6 +25,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
       <CarouselContent className={'my-16 gap-4'}>
         {COMMUNITIES.map(({ age, tag, text, title }, index) => (
           <CarouselItem
+            suppressHydrationWarning
             key={index}
             className={cn('basis-[389px]', {
               'intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:-motion-translate-y-in-25 intersect:motion-duration-1000':
