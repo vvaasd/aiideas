@@ -6,6 +6,5 @@ export { Footer } from './footer';
 export { Marquee } from './marquee';
 export { IconSpace } from './iconSpace';
 export { HoverableThesis } from './hoverableThesis';
-export { IntersectObserver } from './intersectObserver';
 
 export * from './sections';

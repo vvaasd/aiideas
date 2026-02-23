@@ -1,5 +1,5 @@
 ---
-import { Footer, Header, IntersectObserver } from '@/components';
+import { Footer, Header } from '@/components';
 import '../styles/index.css';
 import { SITE_URL, SITE_NAME } from 'astro:env/client';
 import { Toaster } from '@/components/ui';
@@ -8,6 +8,8 @@ import {
   JsonLd,
   ThemeInit,
   YandexMetrica,
+  IntersectObserver,
+  Lenis,
 } from '@/components/scripts';
 
 type MetaKey =
@@ -63,6 +65,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <YandexMetrica />
     <JsonLd />
     <ThemeInit />
+    <Lenis />
   </head>
   <body>
     <noscript>
