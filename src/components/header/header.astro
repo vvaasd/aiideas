@@ -4,6 +4,7 @@ import { cn } from '@/lib';
 import { Icon, Logos, ThemeSwitcher } from '@/components';
 import { ANCHOR_IDS, NAV_LINKS } from '@/const';
 import { AnchorButton } from '@/components/ui';
+import { MobileNav } from './mobileNav';
 
 type Props = HTMLAttributes<'header'>;
 
@@ -13,6 +14,7 @@ const { class: className, ...props } = Astro.props;
 <header
   class={cn(
     'flex justify-between gap-6 items-center pt-10.5 pb-4.5 px-30',
+    'max-desktop:px-4 max-desktop:gap-4 max-desktop:pt-6 ',
     className
   )}
   {...props}>
@@ -20,10 +22,13 @@ const { class: className, ...props } = Astro.props;
     <Logos />
     <ThemeSwitcher
       client:load
-      className="absolute -bottom-8 left-1/2 -translate-x-1/2"
+      className={cn(
+        'absolute -bottom-8 left-1/2 -translate-x-1/2',
+        'max-desktop:-bottom-6'
+      )}
     />
   </div>
-  <nav>
+  <nav class="max-desktop:hidden">
     <ul class="flex gap-6">
       {
         NAV_LINKS.map(({ href, label }) => (
@@ -40,7 +45,10 @@ const { class: className, ...props } = Astro.props;
       }
     </ul>
   </nav>
-  <AnchorButton href={'#' + ANCHOR_IDS.register}>
+  <AnchorButton href={'#' + ANCHOR_IDS.register} className="max-desktop:hidden">
     Регистрация<Icon name="arrow-left" className="rotate-180" />
   </AnchorButton>
+  <div class="desktop:hidden">
+    <MobileNav client:visible />
+  </div>
 </header>

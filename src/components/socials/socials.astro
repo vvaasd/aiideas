@@ -1,0 +1,30 @@
+---
+// import styles from './socials.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { AnchorButton } from '@/components/ui';
+import { SOCIALS } from '@/const';
+import { Icon } from '@/components';
+
+type Props = HTMLAttributes<'ul'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ul class={cn('flex gap-4', className)} {...props}>
+  {
+    SOCIALS.map(({ href, icon, label }) => (
+      <li>
+        <AnchorButton
+          variant="icon"
+          size={'icon'}
+          href={href}
+          aria-label={label}
+          target="_blank"
+          rel="noopener noreferrer">
+          <Icon name={icon} />
+        </AnchorButton>
+      </li>
+    ))
+  }
+</ul>

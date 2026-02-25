@@ -10,7 +10,6 @@ import process from 'node:process';
 import { loadEnv } from 'vite';
 import { iconTypeGenerator, imageGenerator } from './integrations';
 import node from '@astrojs/node';
-
 import partytown from '@astrojs/partytown';
 
 const env = loadEnv(process.env.NODE_ENV || 'development', process.cwd(), '');

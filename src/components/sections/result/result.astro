@@ -14,7 +14,10 @@ const { class: className, ...props } = Astro.props;
 
 <section
   id={ANCHOR_IDS.result}
-  class={cn('px-30 flex flex-col gap-16 py-16', className)}
+  class={cn(
+    'px-30 max-desktop:px-4 flex flex-col gap-16 py-16 max-desktop:py-8',
+    className
+  )}
   {...props}>
   <h2
     class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">

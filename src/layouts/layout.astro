@@ -1,6 +1,6 @@
 ---
-import { Footer, Header } from '@/components';
 import '../styles/index.css';
+import { Footer, Header } from '@/components';
 import { SITE_URL, SITE_NAME } from 'astro:env/client';
 import { Toaster } from '@/components/ui';
 import {
@@ -80,7 +80,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <div
       class="absolute -z-10 size-full bg-[url(/images/bg-dark.webp)] bg-repeat opacity-0 transition-opacity duration-300 dark:opacity-100">
     </div>
-    <div class="w-desktop mx-auto">
+    <div
+      class="max-w-desktop min-w-mobile-min max-desktop:max-w-mobile mx-auto">
       <Header
         class="motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25"
       />

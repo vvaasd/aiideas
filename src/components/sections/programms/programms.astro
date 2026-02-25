@@ -12,7 +12,7 @@ const { class: className, ...props } = Astro.props;
 
 <section
   id={ANCHOR_IDS.programms}
-  class={cn('px-30 py-16', className)}
+  class={cn('px-30 max-desktop:px-4 py-16 max-desktop:py-8', className)}
   {...props}>
   <div
     class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex items-end justify-between gap-2">

@@ -115,17 +115,17 @@ export const RegistrationForm = ({
             hasError={Boolean(errors.policy)}
           />
           <div>
-            Я подтверждаю, что я ознакомился
+            Я подтверждаю, что я согласен
             <br />
             с&nbsp;
             <AnchorButton
               variant="link"
-              href="https://ladderenjoyers.ru/policy"
+              href="/policy"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[10px] underline"
               size={'none'}>
-              политикой конфиденциальности
+              Политикой обработки персональных данных
             </AnchorButton>{' '}
             и&nbsp;даю согласие на&nbsp;обработку персональных данных
           </div>

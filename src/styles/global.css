@@ -19,6 +19,7 @@
 
 @utility title {
   @apply leading-sm text-8xl tracking-tight;
+  @apply max-desktop:text-4xl;
 }
 
 @utility text-shimmer {

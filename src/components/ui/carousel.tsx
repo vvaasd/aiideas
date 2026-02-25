@@ -174,7 +174,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
       data-slot="carousel-content">
       <div
         className={cn(
-          'flex px-30',
+          'max-desktop:px-4 flex px-30',
           orientation === 'horizontal' ? '' : '-mt-4 flex-col',
           className
         )}

@@ -36,14 +36,19 @@ export const ThemeSwitcher = ({ className, ...props }: ThemeSwitcherProps) => {
   };
 
   return (
-    <div className={cn(className, 'flex items-center space-x-3')} {...props}>
-      <Sun className="size-4" />
+    <div
+      className={cn(
+        className,
+        'max-desktop:space-x-2 flex items-center space-x-3'
+      )}
+      {...props}>
+      <Sun className="max-desktop:size-3 size-4" />
       <Switch
         checked={checked}
         onCheckedChange={changeTheme}
         aria-label="Сменить тему"
       />
-      <Moon className="size-4" />
+      <Moon className="max-desktop:size-3 size-4" />
     </div>
   );
 };

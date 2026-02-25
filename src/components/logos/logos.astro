@@ -10,31 +10,30 @@ type Props = HTMLAttributes<'div'>;
 const { class: className, ...props } = Astro.props;
 ---
 
-<ul class={cn('flex gap-4 items-center h-6', className)} {...props}>
+<ul
+  class={cn(
+    'flex  gap-4 items-center h-6',
+    'max-desktop:gap-2 max-desktop:h-4',
+    className
+  )}
+  {...props}>
   {
-    PARTNERS.map(({ href, icon, label }) => (
-      <li class="flex items-center">
-        <div class="bg-foreground h-full w-px transition-colors" />
+    PARTNERS.map(({ href, icon, label }, index) => (
+      <li class:list={['flex h-full items-center gap-4', 'max-desktop:gap-2']}>
         <AnchorButton
           aria-label={label}
           href={href}
           target="_blank"
           rel="noopener noreferrer"
           variant={'icon'}
-          size={'icon-unset'}>
-          <Icon name={icon} className="h-6 active:text-[#bf0]" />
+          size={'icon-unset'}
+          className="h-full">
+          <Icon name={icon} className="h-full active:text-[#bf0]" />
         </AnchorButton>
+        {index !== PARTNERS.length - 1 && (
+          <div class="bg-foreground h-full w-px transition-colors" />
+        )}
       </li>
     ))
   }
-  <li>
-    <AnchorButton
-      href="/"
-      aria-label="ИИ-идеи будущего"
-      variant={'icon'}
-      size={'icon-unset'}
-      className="active:text-[#bf0]">
-      <Icon name="logo" />
-    </AnchorButton>
-  </li>
 </ul>

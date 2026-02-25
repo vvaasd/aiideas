@@ -24,8 +24,8 @@ import teamVolkovMaxim from 'src/assets/images/team/volkov-maxim.png';
 
 export const IMAGES = {
   'communityColege-students': communityColegeStudents,
-  communityPupils: communityPupils,
-  communityStudents: communityStudents,
+  'communityPupils': communityPupils,
+  'communityStudents': communityStudents,
   'stickersSticker-1': stickersSticker1,
   'stickersSticker-2': stickersSticker2,
   'stickersSticker-3': stickersSticker3,
@@ -43,6 +43,6 @@ export const IMAGES = {
   'teamNikita-nazarov': teamNikitaNazarov,
   'teamPavel-kudashkin': teamPavelKudashkin,
   'teamRibin-maxim': teamRibinMaxim,
-  teamTeam: teamTeam,
+  'teamTeam': teamTeam,
   'teamVolkov-maxim': teamVolkovMaxim,
 } as const;

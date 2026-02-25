@@ -62,18 +62,23 @@ export const CONTACTS: { label: string; href: string }[] = [
 
 export const PARTNERS: { label: string; href: string; icon: IconName }[] = [
   {
-    label: 'Сибирский федеральный университет (СФУ)',
-    href: 'https://www.sfu-kras.ru/',
-    icon: 'sfu',
-  },
-  {
     label: 'росмолодежь',
     href: 'https://fadm.gov.ru/',
     icon: 'rosmolodej',
   },
   {
+    label: 'Сибирский федеральный университет (СФУ)',
+    href: 'https://www.sfu-kras.ru/',
+    icon: 'sfu',
+  },
+  {
     label: 'Ladder Enjoyers (Ладдер Энджоерс)',
     href: 'https://fadm.gov.ru/',
     icon: 'ladderenjoyers',
+  },
+  {
+    label: 'ИИ-идеи будущего',
+    href: '/',
+    icon: 'logo',
   },
 ];

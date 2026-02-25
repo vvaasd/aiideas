@@ -2,9 +2,13 @@
   --radius-card: 40px;
   --leading-sm: 0.9;
   --font-family: 'Golos Text', sans-serif;
-  --breakpoint-desktop: var(--desktop);
-  --spacing-desktop: var(--desktop);
-  --spacing-mobile: var(--mobile);
+  --breakpoint-desktop: 1440px;
+  --spacing-desktop: 1440px;
+  --breakpoint-mobile: 393px;
+  --spacing-mobile: 393px;
+  --breakpoint-mobile-min: 320px;
+  --spacing-mobile-min: 320px;
+  --text-fluid-12-16: var(--fluid-12-16);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -73,19 +77,22 @@
 }
 
 :root {
+  --desktop: 1440px;
+  --mobile: 393px;
+  --mobile-min: 320px;
+  --fluid-12-16: clamp(3rem, -1.384rem + 21.918vw, 4rem);
+
   --background-constant: #fff;
   --foreground-constant: #000;
   --secondary-constant: rgba(0, 0, 0, 0.7);
   --secondary-foreground-constant: rgba(255, 255, 255, 0.7);
-  --desktop: 1440px;
-  --mobile: 393px;
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --popover-foreground: oklch(0 0 0);
   --primary: #bdf522;
   --primary-foreground: #bdf522;
   --secondary: rgba(0, 0, 0, 0.7);
@@ -126,8 +133,8 @@
   --foreground: oklch(1 0 0);
   --card: rgba(255, 255, 255, 0.7);
   --card-foreground: oklch(0.985 0 0);
-  --popover: rgba(255, 255, 255, 0.7);
-  --popover-foreground: oklch(0.985 0 0);
+  --popover: rgba(0, 0, 0, 1);
+  --popover-foreground: oklch(1 0 0);
   --primary: #bdf522;
   --primary-foreground: #bdf522;
   --secondary: rgba(255, 255, 255, 0.7);

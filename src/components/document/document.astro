@@ -1,0 +1,18 @@
+---
+import type { PolicyItem } from '@/types';
+import { PolicyList } from './policyList/policyList';
+import type { HTMLAttributes } from 'astro/types';
+// import styles from './policy.module.css';
+
+type Props = HTMLAttributes<'div'> & {
+  title: string;
+  items: PolicyItem[];
+};
+
+const { title, items, ...props } = Astro.props;
+---
+
+<div {...props} class="max-desktop:py-8 max-desktop:px-4 px-30 py-16">
+  <h1 class="max-desktop:text-xl leading-sm mb-4 text-3xl">{title}</h1>
+  <PolicyList items={items} />
+</div>
