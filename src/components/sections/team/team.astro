@@ -11,7 +11,13 @@ type Props = HTMLAttributes<'section'>;
 
 const { class: className, ...props } = Astro.props;
 const optimizedImages = await Promise.all(
-  MEMBERS.map(({ photo }) => getOptimizedImageProps(photo))
+  MEMBERS.map(({ photo }) =>
+    getOptimizedImageProps(photo, {
+      widths: [360, 220],
+      sizes: `(max-width: 1439px) 220px, 360px`,
+      quality: 'max',
+    })
+  )
 );
 ---
 

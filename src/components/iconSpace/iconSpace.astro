@@ -25,6 +25,7 @@ const {
 <span class={cn('relative inline-block w-16', className)} {...props}>
   {insteadSpace || <>&nbsp;</>}
   <Image
+    quality="medium"
     src={IMAGES[`stickersSticker-${icon}`]}
     class={cn(
       'absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none',
