@@ -170,7 +170,7 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       ref={carouselRef}
-      className="cursor-pointer overflow-hidden pr-30"
+      className="max-desktop:pr-4 cursor-pointer overflow-hidden pr-30"
       data-slot="carousel-content">
       <div
         className={cn(
@@ -221,6 +221,7 @@ function CarouselMoveButton({
       size={size}
       className={cn(
         'text-foreground dark:hover:text-primary bg-transparent disabled:bg-transparent dark:hover:bg-transparent',
+        'max-desktop:size-10',
         className
       )}
       disabled={isBack ? !canScrollPrev : !canScrollNext}
@@ -229,7 +230,10 @@ function CarouselMoveButton({
       {...props}>
       <Icon
         name="arrow-left"
-        className={cn({ 'rotate-180': !isBack, 'size-8': size === 'icon-lg' })}
+        className={cn({
+          'rotate-180': !isBack,
+          'max-desktop:size-6 size-8': size === 'icon-lg',
+        })}
       />
       <span className="sr-only">
         {isBack ? 'Предыдущий' : 'Следующий'}&nbsp;слайд
@@ -243,7 +247,11 @@ const CarouselMoveButtons = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('mt-4 flex items-center justify-between gap-6', className)}
+    className={cn(
+      'mt-4 flex items-center justify-between gap-6',
+      'max-desktop:mt-2',
+      className
+    )}
     {...props}>
     <CarouselMoveButton
       direction="back"

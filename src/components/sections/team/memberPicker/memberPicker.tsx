@@ -31,38 +31,49 @@ export const MemberPicker = ({
   const { about } = currentMember;
 
   return (
-    <div className={cn('flex gap-8', className)} {...props}>
+    <div
+      className={cn(
+        'flex gap-8',
+        'max-desktop:flex-col max-desktop:gap-6',
+        className
+      )}
+      {...props}>
       <div
         key={currentMember.name}
         className={cn(
+          'animate-in fade-in slide-in-from-left-8 transition-opacity duration-700',
           'w-[400px] shrink-0',
-          'animate-in fade-in slide-in-from-left-8 transition-opacity duration-700'
+          'max-desktop:w-full max-desktop:px-4'
         )}>
-        <h3 className="leading-sm text-4xl tracking-tight">
+        <h3
+          className={cn(
+            'leading-sm text-4xl tracking-tight',
+            'max-desktop:text-2xl'
+          )}>
           {currentMember.name}
         </h3>
-        <div className="leading-sm text-muted mt-4 text-2xl tracking-tight transition-colors">
+        <div className="leading-sm text-muted max-desktop:text-sm max-desktop:mt-2 mt-4 text-2xl tracking-tight transition-colors">
           Организатор проекта
         </div>
-        <ul className="mt-9 flex flex-col gap-10">
+        <ul className="max-desktop:gap-4 max-desktop:mt-4 mt-9 flex flex-col gap-10">
           {Array.from({ length: 3 }).map((_, index) => (
             <li key={index}>
-              <div className="flex items-center gap-4">
-                <Icon name="star" className="size-11" />
-                <h4 className="leading-sm max-w-3/5 text-2xl tracking-tight">
+              <div className="max-desktop:gap-2 flex items-center gap-4">
+                <Icon name="star" className="max-desktop:size-7 size-11" />
+                <h4 className="leading-sm max-desktop:text-sm desktop:max-w-3/5 text-2xl tracking-tight">
                   {ABOUT_TITLES[index]}
                 </h4>
               </div>
               {index !== 1 ? (
-                <p className="leading-sm text-muted mt-4 tracking-tight text-balance transition-colors">
+                <p className="leading-sm text-muted max-desktop:mt-2 max-desktop:text-xs mt-4 tracking-tight text-balance transition-colors">
                   {index === 0 ? about.hobby : about.slogan}
                 </p>
               ) : (
-                <ul className="mt-4 list-disc">
+                <ul className="max-desktop:mt-2 mt-4 list-disc">
                   {about.ai.map((item, index) => (
                     <li
                       key={index}
-                      className="leading-sm text-muted ml-4 tracking-tight transition-colors">
+                      className="leading-sm text-muted max-desktop:text-xs ml-4 tracking-tight transition-colors">
                       {item}
                     </li>
                   ))}

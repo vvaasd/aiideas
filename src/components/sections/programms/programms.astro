@@ -18,8 +18,10 @@ const { class: className, ...props } = Astro.props;
     class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex items-end justify-between gap-2">
     <h2 class="title">Программы обучения</h2>
     <span
-      class="text-secondary leading-sm text-shimmer animation-duration-[5s] mb-2"
-      >Читай подробнее</span
+      class:list={[
+        'text-secondary leading-sm text-shimmer animation-duration-[5s] mb-2',
+        'max-desktop:text-xs',
+      ]}>Читай подробнее</span
     >
   </div>
   <ProgrammsAccordion client:visible />

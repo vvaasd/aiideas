@@ -13,12 +13,24 @@ const optimizedImages = await Promise.all(
 );
 ---
 
-<section class={cn('pt-16 ', className)} {...props}>
+<section class={cn('pt-16 max-desktop:pt-8', className)} {...props}>
   <div
-    class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 max-desktop:px-4 flex items-end gap-2 px-30">
-    <h2 class="title text-[94px]">Сообщество, смотрящее в&nbsp;будущее</h2>
-    <p class="leading-sm text-secondary mb-2 max-w-[185px] tracking-tight">
-      Нейросети не&nbsp;волшебство, а&nbsp;часть жизни
+    class:list={[
+      'intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex items-end gap-2 px-30',
+      'max-desktop:gap-0 max-desktop:px-4',
+    ]}>
+    <h2 class="title desktop:text-[94px]">
+      Сообщество, смотрящее в&nbsp;будущее
+    </h2>
+    <p
+      class:list={[
+        'leading-sm text-secondary mb-2 max-w-[185px] tracking-tight',
+        'max-desktop:mb-0 max-desktop:text-[10px]',
+      ]}>
+      Нейросети<span class="desktop:hidden">&nbsp;— это</span><span
+        class="max-desktop:hidden">
+        не&nbsp;волшебство, а</span
+      >&nbsp;часть жизни
     </p>
   </div>
   <CommunitySlider images={optimizedImages} client:visible />

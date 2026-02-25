@@ -9,6 +9,9 @@
   --breakpoint-mobile-min: 320px;
   --spacing-mobile-min: 320px;
   --text-fluid-12-16: var(--fluid-12-16);
+  --text-fluid-9-10: var(--fluid-9-10);
+  --text-fluid-10-12: var(--fluid-10-12);
+  --spacing-fluid-71-86: var(--fluid-71-86);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -81,6 +84,9 @@
   --mobile: 393px;
   --mobile-min: 320px;
   --fluid-12-16: clamp(3rem, -1.384rem + 21.918vw, 4rem);
+  --fluid-9-10: clamp(2.25rem, 1.154rem + 5.479vw, 2.5rem);
+  --fluid-10-12: clamp(2.5rem, 0.308rem + 10.959vw, 3rem);
+  --fluid-71-86: clamp(17.75rem, 1.312rem + 82.192vw, 21.5rem);
 
   --background-constant: #fff;
   --foreground-constant: #000;

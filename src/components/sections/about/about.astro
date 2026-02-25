@@ -15,15 +15,24 @@ const { class: className, ...props } = Astro.props;
   id={ANCHOR_IDS.about}
   class={cn(
     'flex px-30 max-desktop:px-4 flex-col gap-16 py-16 max-desktop:py-8',
+    'max-desktop:gap-6',
     className
   )}
   {...props}>
   <h2
     class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
-    Проект для амбициозных и смотрящих в будущее<IconSpace
+    Проект<IconSpace
       icon={4}
-      class="w-30"
-    />вместе с ИИ <IconSpace icon={5} class="w-24 -rotate-158" />
+      class="max-desktop:w-9 desktop:hidden ml-2 w-30"
+    />для&nbsp;амбициозных и&nbsp;смотрящих в&nbsp;будущее<IconSpace
+      icon={4}
+      class="max-desktop:w-9 w-30"
+      iconClassName="max-desktop:hidden"
+    />вместе с&nbsp;ИИ <IconSpace
+      icon={5}
+      class="max-desktop:w-8 max-desktop:rotate-135 w-24 -rotate-158"
+      iconClassName="max-desktop:ml-2"
+    />
   </h2>
   <div class="flex gap-24">
     <div
@@ -31,7 +40,7 @@ const { class: className, ...props } = Astro.props;
         'flex flex-col justify-between gap-10',
         'motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0',
       ]}>
-      <p class="leading-sm text-2xl">
+      <p class:list={['leading-sm text-2xl', 'max-desktop:text-sm']}>
         В&nbsp;эпоху цифровых технологий владение искусственным интеллектом
         становится преимуществом, открывая возможности для&nbsp;инноваций
         в&nbsp;программировании и&nbsp;проектной деятельности.<br /><br />Наши
@@ -42,9 +51,14 @@ const { class: className, ...props } = Astro.props;
         их&nbsp;ключевые компетенции и&nbsp;закладывая фундамент правильного
         использования&nbsp;ИИ.
       </p>
-      <span class="text-muted leading-sm text-shimmer tracking-tight">
+      <span
+        class="text-muted leading-sm text-shimmer max-desktop:hidden tracking-tight">
         Наведите на тезисы
       </span>
+      <span
+        class="text-muted leading-sm text-shimmer desktop:hidden mt-8 text-[10px] tracking-tight"
+        >Нажмите на тезисы, чтобы узнать подробнее о каждом</span
+      >
     </div>
     <!-- <VideoLesson
       class={'intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0'}
@@ -57,9 +71,9 @@ const { class: className, ...props } = Astro.props;
         class="leading-sm pt-0 text-2xl tracking-tight">
         <p>
           Однодневный игровой интенсив для школьников и&nbsp;студентов СПО, где
-          вы научитесь:
+          вы&nbsp;научитесь:
         </p>
-        <ul class="list-inside list-disc pl-5">
+        <ul class="max-desktop:pl-5 list-outside list-disc pl-6">
           <li>программировать через API</li>
           <li>управлять персонажами в трёх играх</li>
           <li>работать с ИИ</li>

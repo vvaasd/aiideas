@@ -15,23 +15,42 @@ const { class: className, ...props } = Astro.props;
 <section
   id={ANCHOR_IDS.result}
   class={cn(
-    'px-30 max-desktop:px-4 flex flex-col gap-16 py-16 max-desktop:py-8',
+    'px-30 flex flex-col gap-16 py-16 ',
+    'max-desktop:gap-6 max-desktop:py-8 max-desktop:px-4',
     className
   )}
   {...props}>
   <h2
     class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
-    Вы научитесь грамотно использовать нейросети <span
-      class="text-primary text-[80px]">для&nbsp;обучения и&nbsp;работы</span
-    ><IconSpace icon={7} class={'w-26 -rotate-11'} />
+    Вы научитесь грамотно использовать нейросети <IconSpace
+      icon={7}
+      class={'max-desktop:w-14  -rotate-11 desktop:hidden'}
+    /><span class:list={['text-primary text-[80px]', 'max-desktop:text-2xl']}>
+      для&nbsp;обучения и&nbsp;работы</span
+    ><IconSpace icon={7} class={'w-26 -rotate-11 max-desktop:hidden'} />
   </h2>
-  <div class="flex justify-between gap-16">
+  <div
+    class:list={[
+      'flex justify-between gap-16',
+      'max-desktop:gap-6 max-desktop:flex-col',
+    ]}>
     <div
-      class="motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0 flex flex-col gap-10">
-      <AnchorButton href={'#' + ANCHOR_IDS.register} size="lg">
+      class:list={[
+        'motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0',
+        'flex flex-col gap-10',
+        'max-desktop:order-2 max-desktop:gap-6',
+      ]}>
+      <AnchorButton
+        href={'#' + ANCHOR_IDS.register}
+        size="lg"
+        className="max-desktop:order-2 max-desktop:text-base max-desktop:px-4 max-desktop:py-3">
         Хочу научиться<Icon name="arrow-left" className="size-6 rotate-180" />
       </AnchorButton>
-      <p class="leading-sm text-xl tracking-tight">
+      <p
+        class:list={[
+          'leading-sm text-xl tracking-tight',
+          'max-desktop:text-sm',
+        ]}>
         Ученикам доступен искусственный интеллект, но&nbsp;действует
         ограничение: 1&nbsp;запрос раз&nbsp;в&nbsp;15&nbsp;минут, поэтому
         мы&nbsp;отдельно проводим лекцию по&nbsp;промпт-инжинирингу

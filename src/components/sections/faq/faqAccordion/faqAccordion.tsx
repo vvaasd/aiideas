@@ -11,7 +11,7 @@ import {
 
 export const FaqAccordion = () => {
   return (
-    <Accordion type="multiple" className="mt-16">
+    <Accordion type="multiple" className="max-desktop:mt-8 mt-16">
       {FAQ.map(({ answer, secondAnswer, question }, index) => (
         <dl
           key={index}
@@ -21,13 +21,13 @@ export const FaqAccordion = () => {
             value={'item-' + index}
             className="group border-b-secondary transition-colors duration-200">
             <dt>
-              <AccordionTrigger className="pt-0 pb-10 hover:no-underline">
-                <div className="flex items-center gap-4">
+              <AccordionTrigger className="max-desktop:pb-6 pt-0 pb-10 hover:no-underline">
+                <div className="max-desktop:gap-2 flex items-center gap-4">
                   <Icon
                     name="star"
-                    className="text-primary w-8 opacity-0 transition-opacity group-data-[state=open]:opacity-100"
+                    className="text-primary max-desktop:w-7 w-8 shrink-0 opacity-0 transition-opacity group-data-[state=open]:opacity-100"
                   />
-                  <p className="leading-sm -translate-x-12 text-4xl tracking-tight transition-transform group-data-[state=open]:translate-x-0">
+                  <p className="leading-sm max-desktop:text-2xl max-desktop:-translate-x-9 -translate-x-12 text-4xl tracking-tight transition-transform group-data-[state=open]:translate-x-0">
                     {question}
                   </p>
                 </div>
@@ -37,7 +37,7 @@ export const FaqAccordion = () => {
               itemScope
               itemProp="acceptedAnswer"
               itemType="https://schema.org/Answer">
-              <AccordionContent className="text-secondary leading-sm flex pb-10 text-2xl tracking-tight">
+              <AccordionContent className="text-secondary leading-sm max-desktop:pb-6 max-desktop:text-base flex pb-10 text-2xl tracking-tight">
                 <p itemProp="text" className="max-w-[80%]">
                   {answer}
                 </p>

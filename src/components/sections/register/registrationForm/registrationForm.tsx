@@ -62,7 +62,7 @@ export const RegistrationForm = ({
   return (
     <FormProvider {...methods}>
       <form
-        className={cn('max-w-[288px]', className)}
+        className={cn('max-desktop:max-w-full max-w-[288px]', className)}
         onSubmit={handleSubmit(onSubmit, onValidationError)}
         {...props}>
         <div className="flex flex-col gap-2">

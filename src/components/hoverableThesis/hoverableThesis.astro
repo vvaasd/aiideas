@@ -4,28 +4,52 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib';
 import { Icon } from '@/components';
 
-type Props = HTMLAttributes<'div'> & { title: string };
+type Props = HTMLAttributes<'label'> & { title: string };
 
 const { title, class: className, ...props } = Astro.props;
 ---
 
-<div
+<label
   class={cn(
     'group grid grid-cols-2 gap-4 py-8',
+    'max-desktop:grid-cols-1 max-desktop:py-6',
     'intersect-once intersect:motion-ease-spring-smooth intersect:motion-opacity-in-0 intersect:-motion-translate-x-in-25 not-intersect:opacity-0',
     className
   )}
   {...props}>
+  <input class="peer sr-only" type="checkbox" />
   <div
-    class="text-muted group-hover:text-foreground flex items-center gap-4 self-start transition-colors">
-    <Icon name="arrow-left" className="size-21 shrink-0 rotate-180" />
-    <h3 class="leading-sm text-[40px] tracking-tight">{title}</h3>
+    class:list={[
+      'text-muted flex items-center gap-4 self-start transition-colors',
+      'group-hover:text-foreground max-desktop:peer-checked:text-foreground',
+      'max-desktop:gap-2',
+    ]}>
+    <Icon
+      name="arrow-left"
+      className={cn('size-21 shrink-0 rotate-180', 'max-desktop:size-16')}
+    />
+    <h3
+      class:list={[
+        'leading-sm text-[40px] tracking-tight',
+        'max-desktop:text-2xl',
+      ]}>
+      {title}
+    </h3>
   </div>
   <div
-    class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-hover:grid-rows-[1fr]">
+    class:list={[
+      'grid grid-rows-[0fr]',
+      'max-desktop:peer-checked:grid-rows-[1fr] group-hover:grid-rows-[1fr]',
+      'transition-[grid-template-rows] duration-500 ease-out',
+    ]}>
     <div
-      class="leading-sm flex translate-y-2 flex-col gap-4 overflow-hidden text-2xl tracking-tight opacity-0 transition-[opacity,translate] delay-100 duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+      class:list={[
+        'leading-sm flex translate-y-2 flex-col gap-4 overflow-hidden text-2xl tracking-tight',
+        'opacity-0 transition-[opacity,translate] delay-100 duration-500',
+        'max-desktop:group-has-checked:translate-y-0 max-desktop:group-has-checked:opacity-100 group-hover:translate-y-0 group-hover:opacity-100',
+        'max-desktop:text-base max-desktop:gap-2',
+      ]}>
       <slot />
     </div>
   </div>
-</div>
+</label>
