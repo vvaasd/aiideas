@@ -55,8 +55,6 @@ export const MemberSlider = ({
                   onSelect(member);
                 }}>
                 <img
-                  width="390"
-                  height="538"
                   {...images[member.index]}
                   alt={member.name}
                   className={cn(
