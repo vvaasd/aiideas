@@ -34,7 +34,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
               {
                 'intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:-motion-translate-y-in-25 intersect:motion-duration-1000':
                   index <= 1,
-                'desktop:intersect-once desktop:not-intersect:opacity-0 desktop:intersect:motion-preset-fade desktop:intersect:-motion-translate-y-in-25 desktop:intersect:motion-duration-1000':
+                'intersect-once desktop:not-intersect:opacity-0 desktop:intersect:motion-preset-fade desktop:intersect:-motion-translate-y-in-25 desktop:intersect:motion-duration-1000':
                   index === 2,
                 'motion-delay-100': index === 1,
                 'motion-delay-200': index === 2,
