@@ -12,23 +12,23 @@ export const ANCHOR_IDS = {
 export const NAV_LINKS: { label: string; href: string }[] = [
   {
     label: 'О нас',
-    href: '#' + ANCHOR_IDS.about,
+    href: '/#' + ANCHOR_IDS.about,
   },
   {
     label: 'Программа',
-    href: '#' + ANCHOR_IDS.programms,
+    href: '/#' + ANCHOR_IDS.programms,
   },
   {
     label: 'Результат',
-    href: '#' + ANCHOR_IDS.result,
+    href: '/#' + ANCHOR_IDS.result,
   },
   {
     label: 'Преподаватели',
-    href: '#' + ANCHOR_IDS.team,
+    href: '/#' + ANCHOR_IDS.team,
   },
   {
     label: 'Формат',
-    href: '#' + ANCHOR_IDS.format,
+    href: '/#' + ANCHOR_IDS.format,
   },
 ];
 

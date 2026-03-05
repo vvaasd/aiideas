@@ -8,5 +8,6 @@ export { IconSpace } from './iconSpace';
 export { HoverableThesis } from './hoverableThesis';
 export { Document } from './document';
 export { Socials } from './socials';
+export { CookieBanner } from './cookieBanner';
 
 export * from './sections';

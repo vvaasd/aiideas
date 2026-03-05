@@ -45,7 +45,9 @@ const { class: className, ...props } = Astro.props;
       }
     </ul>
   </nav>
-  <AnchorButton href={'#' + ANCHOR_IDS.register} className="max-desktop:hidden">
+  <AnchorButton
+    href={'/#' + ANCHOR_IDS.register}
+    className="max-desktop:hidden">
     Регистрация<Icon name="arrow-left" className="rotate-180" />
   </AnchorButton>
   <div class="desktop:hidden">

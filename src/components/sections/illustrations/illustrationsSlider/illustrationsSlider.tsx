@@ -28,7 +28,7 @@ export const IllustrationsSlider = ({ images }: IllustrationsSliderProps) => {
               <img {...attributes} alt="Иллюстрация" className="size-auto" />
               <AnchorButton
                 variant={'glass'}
-                href={'#' + ANCHOR_IDS.programms}
+                href={'/#' + ANCHOR_IDS.programms}
                 className="absolute bottom-8 left-8 p-0">
                 <InsideGlassButton icon="arrow-right-masked">
                   Узнать больше

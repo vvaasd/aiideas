@@ -15,7 +15,7 @@ export const PROGRAMMS: {
         прогнозирование урона
       </p>
     ),
-    href: '#' + ANCHOR_IDS.register,
+    href: '/#' + ANCHOR_IDS.register,
   },
   {
     type: 'Интенсив',
@@ -26,7 +26,7 @@ export const PROGRAMMS: {
         стратегия, оптимизация
       </p>
     ),
-    href: '#' + ANCHOR_IDS.register,
+    href: '/#' + ANCHOR_IDS.register,
   },
   {
     type: 'Интенсив',
@@ -36,7 +36,7 @@ export const PROGRAMMS: {
         Змейка на&nbsp;квадратном поле: движение, сбор бонусов, алгоритмы
       </p>
     ),
-    href: '#' + ANCHOR_IDS.register,
+    href: '/#' + ANCHOR_IDS.register,
   },
   {
     type: 'Интенсив',
@@ -89,6 +89,6 @@ export const PROGRAMMS: {
         </p>
       </div>
     ),
-    href: '#' + ANCHOR_IDS.register,
+    href: '/#' + ANCHOR_IDS.register,
   },
 ];

@@ -90,7 +90,7 @@ export const CommunitySlider = ({ images }: CommunitySliderProps) => {
                 <img {...images[index]} alt={title} className="size-auto" />
                 <AnchorButton
                   variant={'glass'}
-                  href={'#' + ANCHOR_IDS.programms}
+                  href={'/#' + ANCHOR_IDS.programms}
                   className={cn(
                     'absolute bottom-8 left-8 p-0',
                     'max-desktop:bottom-6 max-desktop:left-6'
