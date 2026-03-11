@@ -5,6 +5,7 @@ FROM node:22-alpine AS builder
 
 ARG GOOGLE_SHEETS_URL
 ARG SITE_URL
+ARG SITE_NAME
 
 RUN corepack enable
 WORKDIR /app
@@ -17,6 +18,7 @@ COPY . .
 
 ENV GOOGLE_SHEETS_URL=$GOOGLE_SHEETS_URL
 ENV SITE_URL=$SITE_URL
+ENV SITE_NAME=$SITE_NAME
 
 RUN pnpm run build
 
@@ -32,9 +34,9 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 
 ENV HOST=0.0.0.0
-ENV PORT=8005
+ENV PORT=80
 ENV NODE_ENV=production
 
-EXPOSE 8005
+EXPOSE 80
 
 CMD ["node", "./dist/server/entry.mjs"]
