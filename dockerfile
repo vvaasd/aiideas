@@ -34,9 +34,9 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/package.json ./package.json
 
 ENV HOST=0.0.0.0
-ENV PORT=80
+ENV PORT=8005
 ENV NODE_ENV=production
 
-EXPOSE 80
+EXPOSE 8005
 
 CMD ["node", "./dist/server/entry.mjs"]
