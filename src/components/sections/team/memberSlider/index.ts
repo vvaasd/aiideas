@@ -1,0 +1,1 @@
+export { MemberSlider } from './memberSlider';

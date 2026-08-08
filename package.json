@@ -18,8 +18,12 @@
     "gen": "plop"
   },
   "dependencies": {
+    "@astrojs/node": "^9.5.3",
+    "@astrojs/partytown": "^2.1.4",
     "@astrojs/react": "^4.4.2",
     "@astrojs/sitemap": "^3.7.0",
+    "@fontsource/golos-text": "^5.2.8",
+    "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-slot": "^1.2.4",
     "@tailwindcss/vite": "^4.1.18",
@@ -28,16 +32,23 @@
     "astro": "^5.16.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "embla-carousel-react": "^8.6.0",
+    "lenis": "^1.3.17",
     "lodash-es": "^4.17.23",
     "lucide-react": "^0.562.0",
     "next-themes": "^0.4.6",
+    "radix-ui": "^1.4.3",
     "react": "^19.2.3",
+    "react-day-picker": "^9.13.2",
     "react-dom": "^19.2.3",
     "react-hook-form": "^7.71.1",
+    "sharp": "^0.34.5",
     "sonner": "^2.0.7",
     "tailwind-animate": "^0.2.10",
     "tailwind-merge": "^3.4.0",
-    "tailwindcss": "^4.1.18"
+    "tailwindcss": "^4.1.18",
+    "tailwindcss-intersect": "^2.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
@@ -61,8 +72,10 @@
     "stylelint-config-html": "^1.1.0",
     "stylelint-config-recommended": "^18.0.0",
     "stylelint-config-tailwindcss": "^1.0.1",
+    "tailwindcss-motion": "^1.1.1",
     "tw-animate-css": "^1.4.0",
     "typescript-eslint": "^8.53.1",
+    "vite": "^6.4.1",
     "vite-plugin-svgr": "^4.5.0"
   }
 }

@@ -1,0 +1,26 @@
+---
+// import styles from './faq.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { IconSpace } from '@/components/iconSpace';
+import { FaqAccordion } from './faqAccordion';
+import { ANCHOR_IDS } from '@/const';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+  id={ANCHOR_IDS.format}
+  class={cn('px-30 max-desktop:px-4 py-16 max-desktop:py-8', className)}
+  {...props}>
+  <h2
+    class="title intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 max-w-[750px]">
+    Есть&nbsp;ещё<IconSpace
+      icon={3}
+      class={'w-17 -rotate-15 max-desktop:w-7 ml-1'}
+    />пара&nbsp;вопросов
+  </h2>
+  <FaqAccordion client:visible />
+</section>

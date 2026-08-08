@@ -1,0 +1,37 @@
+---
+// import styles from './team.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn, getOptimizedImageProps } from '@/lib';
+import { ANCHOR_IDS } from '@/const';
+import { IconSpace } from '@/components';
+import { MemberPicker } from './memberPicker';
+import { MEMBERS } from '@/components/sections/team/team.const';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+const optimizedImages = await Promise.all(
+  MEMBERS.map(({ photo }) =>
+    getOptimizedImageProps(photo, {
+      widths: [360, 220],
+      sizes: `(max-width: 1439px) 220px, 360px`,
+      quality: 'max',
+    })
+  )
+);
+---
+
+<section
+  id={ANCHOR_IDS.team}
+  class={cn('py-16 max-desktop:py-8 pl-30 max-desktop:pl-0', className)}
+  {...props}>
+  <h2
+    class="title max-desktop:px-4 intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000">
+    Наша<IconSpace icon={8} class={'w-22 -rotate-5 max-desktop:w-9'} />команда
+  </h2>
+  <MemberPicker
+    client:visible
+    className="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 max-desktop:mt-6 mt-16"
+    images={optimizedImages}
+  />
+</section>

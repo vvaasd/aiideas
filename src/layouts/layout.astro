@@ -1,6 +1,16 @@
 ---
-import { Header } from '@/components';
 import '../styles/index.css';
+import { Footer, Header, CookieBanner } from '@/components';
+import { SITE_URL, SITE_NAME } from 'astro:env/client';
+import { Toaster } from '@/components/ui';
+import {
+  ResetHashOnReload,
+  JsonLd,
+  ThemeInit,
+  YandexMetrica,
+  IntersectObserver,
+  Lenis,
+} from '@/components/scripts';
 
 type MetaKey =
   | 'title'
@@ -9,14 +19,14 @@ type MetaKey =
   | 'ogDescription'
   | 'ogImage';
 
-type Props = Partial<Record<MetaKey, string>> & { headerNavOnly?: boolean };
+type Props = Partial<Record<MetaKey, string>>;
 
 const {
   title = '',
   description = '',
   ogTitle = title,
   ogDescription = description,
-  ogImage = 'https://aiideas.ru/og-image.png',
+  ogImage = `${SITE_URL}/og-image.png`,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -34,34 +44,55 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:site_name" content="ЮБИО" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:image" content={ogImage} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
+
+    <meta
+      name="google-site-verification"
+      content="mPftBgdyk_8djxr2vfx0r8H3KAcNVyI3y67QBMfj_I8"
+    />
+    <meta name="yandex-verification" content="bdb5037013b96269" />
+
+    <YandexMetrica />
+    <JsonLd />
+    <ThemeInit />
   </head>
   <body>
-    <main>
-      <Header />
-      <slot />
-    </main>
-    <script is:inline>
-      // (() => {
-      //   const entries = performance.getEntriesByType('navigation');
-      //   const navType = entries.length > 0 ? entries[0].type : null;
-      //   const isReloaded = navType === 'reload';
-
-      //   if (isReloaded && typeof window !== 'undefined') {
-      //     history.replaceState(null, '', window.location.pathname);
-      //   }
-      // })();
-    </script>
+    <noscript>
+      <div>
+        <img
+          src="https://mc.yandex.ru/watch/106946870"
+          style="position:absolute; left:-9999px;"
+          alt=""
+        />
+      </div>
+    </noscript>
+    <div
+      class="absolute -z-10 size-full bg-[url(/images/bg-dark.webp)] bg-repeat opacity-0 transition-opacity duration-300 dark:opacity-100">
+    </div>
+    <div
+      class="max-w-desktop min-w-mobile-min max-desktop:max-w-mobile mx-auto">
+      <Header
+        class="motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25"
+      />
+      <main>
+        <slot />
+      </main>
+      <Footer />
+      <CookieBanner client:idle />
+    </div>
+    <IntersectObserver />
+    <Toaster client:load />
+    <ResetHashOnReload />
+    <Lenis />
   </body>
 </html>

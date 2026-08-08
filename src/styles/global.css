@@ -3,17 +3,65 @@
     @apply border-border outline-ring/50;
   }
 
-  html {
-    @apply scroll-smooth;
+  html,
+  body {
+    @apply overscroll-none scroll-auto;
+    @apply overflow-x-clip;
   }
 
   body {
-    @apply text-foreground font-family mx-auto font-medium;
-    @apply min-w-desktop;
+    @apply font-family text-foreground leading-sm bg-background relative transition-colors;
   }
 
   button:not(:disabled),
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+}
+
+@utility title {
+  @apply leading-sm text-8xl tracking-tight;
+  @apply max-desktop:text-fluid-9-10;
+}
+
+@utility text-shimmer {
+  --shimmer-from: var(--color-muted);
+  --shimmer-to: var(--color-muted-sm);
+
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-from) 40%,
+    var(--shimmer-to) 50%,
+    var(--shimmer-from) 60%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: var(--animate-shimmer);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-behavior: allow-discrete;
+  transition-duration: 1ms;
+  transition-property: overflow;
 }

@@ -1,0 +1,124 @@
+---
+// import styles from './footer.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { Logos, Register, Socials } from '@/components';
+import { ANCHOR_IDS, CONTACTS, IMAGES, NAV_LINKS } from '@/const';
+import { AnchorButton } from '@/components/ui';
+import { Image } from 'astro:assets';
+
+type Props = HTMLAttributes<'footer'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<footer
+  id={ANCHOR_IDS.register}
+  class={cn('px-30 max-desktop:px-4 py-16 max-desktop:py-8', className)}
+  {...props}>
+  <div
+    class:list={[
+      'intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex gap-4',
+      'max-desktop:flex-col max-desktop:gap-16',
+    ]}>
+    <Register
+      class={'desktop:order-2 intersect:motion-ease-spring-smooth intersect-once intersect:motion-opacity-in-0 intersect:motion-translate-x-in-25 not-intersect:opacity-0 intersect:motion-preset-flomoji-🚀'}
+    />
+    <div
+      class:list={[
+        'grid grid-cols-2 gap-30',
+        'max-desktop:grid-cols-1 max-desktop:gap-10',
+      ]}>
+      <div class="flex flex-col justify-between gap-6">
+        <Logos class={'max-desktop:h-5'} />
+        <div class="max-desktop:hidden">
+          <p class="leading-sm text-4xl tracking-tight">
+            Следите за нами в&nbsp;социальных&nbsp;сетях
+          </p>
+          <Socials class="mt-9" />
+        </div>
+      </div>
+      <div
+        class:list={[
+          'flex flex-col justify-between gap-4',
+          'max-desktop:gap-8',
+        ]}>
+        <div
+          class:list={[
+            'grid grid-cols-2 gap-4',
+            'max-desktop:flex max-desktop:justify-between',
+          ]}>
+          <div class="max-desktop:order-2">
+            <nav>
+              <h3 class="text-muted">Навигация</h3>
+              <ul
+                class:list={[
+                  'mt-10 flex flex-col gap-4',
+                  'max-desktop:gap-2 max-desktop:mt-6',
+                ]}>
+                {
+                  NAV_LINKS.map(({ href, label }) => (
+                    <li>
+                      <AnchorButton
+                        variant={'link'}
+                        size={'none'}
+                        href={href}
+                        className="py-1 not-dark:hover:text-foreground ">
+                        {label}
+                      </AnchorButton>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+            <Image
+              quality="medium"
+              height={88}
+              width={129}
+              src={IMAGES['stickersSticker-9']}
+              class="max-desktop:hidden mt-4 rotate-10"
+              alt=""
+            />
+          </div>
+          <div>
+            <h3 class="text-muted">Контакты</h3>
+            <ul
+              class:list={[
+                'mt-10 flex flex-col gap-4',
+                'max-desktop:mt-6 max-desktop:gap-2',
+              ]}>
+              {
+                CONTACTS.map(({ href, label }) => (
+                  <li>
+                    <AnchorButton
+                      variant={'link'}
+                      size={'none'}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="py-1 not-dark:hover:text-foreground">
+                      {label}
+                    </AnchorButton>
+                  </li>
+                ))
+              }
+            </ul>
+            <Socials class="desktop:hidden mt-4" />
+          </div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="text-secondary text-[10px]">©2026</span>
+          <AnchorButton
+            variant="link"
+            href="/policy"
+            target="_blank"
+            className="block w-fit text-[10px]"
+            rel="noopener noreferrer"
+            size={'none'}
+            >Политика обработки персональных данных
+          </AnchorButton>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

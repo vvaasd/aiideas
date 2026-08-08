@@ -1,0 +1,28 @@
+---
+// import styles from './programms.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { ANCHOR_IDS } from '@/const';
+import { ProgrammsAccordion } from './programmsAccordion';
+
+type Props = HTMLAttributes<'section'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<section
+  id={ANCHOR_IDS.programms}
+  class={cn('px-30 max-desktop:px-4 py-16 max-desktop:py-8', className)}
+  {...props}>
+  <div
+    class="intersect-once not-intersect:opacity-0 intersect:motion-preset-fade intersect:motion-duration-1000 flex items-end justify-between gap-2">
+    <h2 class="title">Программы обучения</h2>
+    <span
+      class:list={[
+        'text-secondary leading-sm text-shimmer animation-duration-[5s] mb-2',
+        'max-desktop:text-xs',
+      ]}>Читай подробнее</span
+    >
+  </div>
+  <ProgrammsAccordion client:visible />
+</section>

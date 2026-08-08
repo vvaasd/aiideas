@@ -1,0 +1,82 @@
+---
+// import styles from './videoLesson.module.css';
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { Icon } from '@/components';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  class={cn(
+    'shadow-widget border-px border-foreground rounded-card relative w-[592px] shrink-0 overflow-hidden h-fit',
+    className
+  )}
+  id="videoLessonWrapper"
+  {...props}>
+  <video
+    id="videoLesson"
+    width="592"
+    height="333"
+    class="rounded-card bg-foreground-constant w-full">
+    <source src="/video.mp4" type="video/mp4" />
+    Ваш браузер не поддерживает тэг video.
+  </video>
+  <div
+    id="videoLessonOverlay"
+    class="absolute inset-0 z-10 transition-opacity duration-300">
+    <span
+      class="leading-sm text-background-constant absolute top-6 left-6 text-3xl tracking-tight">
+      Демо-версия<br />уроков
+    </span>
+    <Icon
+      name="play"
+      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+    />
+  </div>
+</div>
+<script>
+  const videoWrapper = document.getElementById(
+    'videoLessonWrapper'
+  ) as HTMLDivElement | null;
+  const video = document.getElementById(
+    'videoLesson'
+  ) as HTMLVideoElement | null;
+  const overlay = document.getElementById(
+    'videoLessonOverlay'
+  ) as unknown as HTMLDivElement | null;
+
+  videoWrapper?.addEventListener('click', () => {
+    if (!video || !overlay || video.controls) {
+      return;
+    }
+
+    if (video.paused) {
+      video.volume = 0.25;
+      video.play().catch((error) => {
+        console.error('Ошибка воспроизведения:', error);
+      });
+      video.controls = true;
+
+      overlay.style.userSelect = 'none';
+      overlay.style.pointerEvents = 'none';
+    }
+  });
+
+  video?.addEventListener('play', () => {
+    if (!overlay) {
+      return;
+    }
+
+    overlay.style.opacity = '0';
+  });
+
+  video?.addEventListener('pause', () => {
+    if (!overlay) {
+      return;
+    }
+    overlay.style.opacity = '1';
+  });
+</script>

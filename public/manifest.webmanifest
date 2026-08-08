@@ -1,0 +1,33 @@
+{
+  "name": "ИИдеи-будущего",
+  "short_name": "ИИдеи",
+  "description": "",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "categories": ["education"],
+  "lang": "ru",
+  "background_color": "#fff",
+  "theme_color": "#bdf522",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon-96x96.png",
+      "type": "image/png",
+      "sizes": "96x96",
+      "purpose": "any monochrome"
+    },
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

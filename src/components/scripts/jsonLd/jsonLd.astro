@@ -1,0 +1,32 @@
+---
+import { SITE_URL, SITE_NAME } from 'astro:env/client';
+
+const data = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'Ladder Enjoyers',
+      url: 'https://ladderenjoyers.ru/',
+    },
+    sameAs: [
+      'https://t.me/bugs_are_unavoidable',
+      'https://t.me/ladder_enjoyers',
+      'https://vk.com/ladder_enjoyers',
+    ],
+    description: '',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    url: SITE_URL,
+    name: SITE_NAME,
+    description: '',
+  },
+];
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

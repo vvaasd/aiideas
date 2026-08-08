@@ -1,0 +1,89 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib';
+import { AnchorButton } from '@/components/ui';
+import { Icon, IconSpace, Marquee } from '@/components';
+import { ANCHOR_IDS, NEURONS } from '@/const';
+
+type Props = HTMLAttributes<'div'>;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<div
+  class={cn(
+    'px-30 max-desktop:px-4 pb-16 min-h-[calc(100dvh-104px)] flex flex-col justify-between gap-12',
+    'max-desktop:min-h-[calc(100dvh-68px)] max-desktop:pb-8',
+    className
+  )}
+  {...props}>
+  <div class="max-desktop:hidden"></div>
+  <div
+    class:list={[
+      'text-center',
+      'max-desktop:text-start max-desktop:flex max-desktop:flex-col max-desktop:justify-between max-desktop:grow',
+      'motion-delay-100 motion-ease-spring-smooth motion-opacity-in-0 -motion-translate-y-in-25',
+    ]}>
+    <div class="desktop:hidden"></div>
+    <div>
+      <div
+        class:list={[
+          'text-accent leading-sm shadow-tag mx-auto w-fit rounded-full px-5 py-[10px] text-sm transition-all [--shimmer-from:var(--color-accent)] [--shimmer-to:var(--color-foreground)]',
+          'max-desktop:text-xs max-desktop:mx-0 max-desktop:mt-2',
+        ]}>
+        изучение нейросетей
+      </div>
+      <h1
+        class:list={[
+          'title max-desktop:mt-6 mt-4 text-center',
+          'max-desktop:text-start max-desktop:text-fluid-12-16',
+        ]}>
+        Прокачай<IconSpace
+          loading="eager"
+          icon={1}
+          class:list={['max-desktop:w-9 max-desktop:ml-1']}
+        />промтинг<br class="max-desktop:hidden" /><IconSpace
+          loading="eager"
+          icon={2}
+          class="max-desktop:w-[52px] max-desktop:ml-1 max-desktop:rotate-30 w-23"
+        />с&nbsp;фокусом <br class="desktop:hidden" />на&nbsp;ИИ<IconSpace
+          loading="eager"
+          icon={3}
+          class="max-desktop:w-[35px] w-16"
+        />
+      </h1>
+      <p
+        class:list={[
+          'leading-sm mt-9 text-center text-2xl',
+          'max-desktop:text-sm max-desktop:text-start max-desktop:mt-6',
+        ]}>
+        Разберёшься, как использовать ИИ<br />
+        Попадёшь в сообщество умных и&nbsp;заряженных
+      </p>
+    </div>
+    <AnchorButton
+      className={cn('group mt-12 px-5', 'max-desktop:w-full')}
+      href={'/#' + ANCHOR_IDS.register}>
+      <Icon
+        name="star"
+        className="text-primary dark:text-background group-hover:text-foreground dark:group-hover:text-background transition-colors"
+      />Начать обучение
+    </AnchorButton>
+  </div>
+  <div
+    class:list={[
+      'motion-delay-100 motion-ease-spring-bouncy motion-scale-x-in-30 motion-scale-y-in-90',
+      'max-desktop:hidden',
+    ]}>
+    <Marquee class="shadow-panel mt-8 rounded-full py-4 transition-shadow">
+      <ul
+        class="motion-timing-spring-smooth motion-preset-focus motion-duration-500 motion-delay-200 flex items-center gap-1">
+        {
+          NEURONS.map((neuron) => (
+            <li class="mr-16 inline text-sm tracking-tight">{neuron}</li>
+          ))
+        }
+      </ul>
+    </Marquee>
+  </div>
+</div>
